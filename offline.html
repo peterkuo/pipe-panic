@@ -5,102 +5,405 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="pipe-panic — a simple offline counter for phones, tablets and desktops.">
+  <meta name="description" content="Pipe Panic — a minimalist retro pipe-routing game against rising liquid flow, with cross-pipe double bonuses and daily seeds.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="pipe-panic">
-  <meta property="og:description" content="pipe-panic — a simple offline counter for phones, tablets and desktops.">
-  <title>pipe-panic</title>
+  <meta property="og:title" content="Pipe Panic">
+  <meta property="og:description" content="Place pipes from the 5-piece queue before liquid overflows. Route through cross pipes twice for bonus points. Offline-ready.">
+  <title>Pipe Panic</title>
   <meta name="robots" content="noindex">
   <style>
-:root { --bg:#f5f3ec; --surface:#fffef9; --ink:#2c382f; --accent:#345747; --line:#e5e5dc; --radius:12px; --tap-min:44px; font: 100%/1.5 system-ui,sans-serif; background:var(--bg); color:var(--ink) }
-* { box-sizing:border-box }
+:root {
+  --bg: #f5f3ec;
+  --surface: #fffef9;
+  --ink: #232a25;
+  --soft: #5c665f;
+  --accent: #2f5a47;
+  --accent-ink: #f8f7f2;
+  --line: #dfddd3;
+  --btn: #e8e6dc;
+  --board-frame: #1c2023;
+  --radius: 12px;
+  --top-gap: 40px;
+  font: 100%/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+body[data-theme="lcd"] {
+  --bg: #d9dfc9;
+  --surface: #e6ebd7;
+  --ink: #1e271b;
+  --soft: #43503d;
+  --accent: #222e1f;
+  --accent-ink: #d9dfc9;
+  --line: #b4bfa0;
+  --btn: #c8d1b5;
+  --board-frame: #9aa880;
+}
+
+* { box-sizing: border-box; }
 [hidden] { display: none !important; }
-/* Keep the backdrop full-bleed and the header below the upper blur. */
-:root { --top-gap: 40px }
-@supports (height: 1svh) {
-  :root { --top-gap: clamp(40px,6svh,72px) }
-}
-@media (max-width: 600px) {
-  :root { --top-gap: 12px }
-}
-@media (max-height: 500px) {
-  :root { --top-gap: 28px }
-}
-body { margin:0; padding:calc(env(safe-area-inset-top,0px) + var(--top-gap)) max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left)); min-height:100vh; min-height:100dvh; display:grid; justify-items:center }
-main { width:min(100%,44rem); min-width:0; display:grid; grid-template-rows:auto 1fr auto auto; gap:clamp(10px,2vh,24px) }
-header,form,section { display:flex; gap:10px; align-items:center; justify-content:space-between }
-strong { overflow-wrap:anywhere }
-header small { margin-inline-end:auto; user-select:text; -webkit-user-select:text; pointer-events:auto; white-space:nowrap }
-button,select,#offline { min-width:44px; min-height:46px; font:inherit; border:0; border-radius:12px; background:#e5e5dc; color:inherit; padding:8px; cursor:pointer; touch-action:manipulation }
-select { max-width:35%; font-size:1rem }
-#language { min-width:min(7.4rem,100%); max-width:100%; white-space:nowrap }
-.lang-row { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:.75rem }
-.lang-row label { font-weight:600; flex:0 0 auto }
-.lang-row #language { flex:1 1 auto; min-width:min(7.4rem,100%); max-width:100% }
-button:active { filter:brightness(.88) }
-:focus-visible { outline:3px solid #246454; outline-offset:2px }
-output { place-self:center; font:500 clamp(2rem,14vmin,7rem)/1.2 system-ui; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; max-width:100% }
-section button { flex:1; font-size:2.5rem; min-height:clamp(64px,17vh,160px) }
-#add { background:#345747; color:white }
-dialog { color:inherit; width:min(92vw,28rem); max-height:86dvh; overflow:auto; border:0; border-radius:18px; background:#fffef9; padding:20px }
-dialog::backdrop { background:#262d294d }
-h2 { margin:0 }
-h3 { margin-bottom:.25rem }
-p { margin-top:.25rem }
-#share { display:block; width:100%; margin-top:.75rem; background:var(--line,#e5e5dc); overflow-wrap:anywhere }
-#offline { display:block; margin-top:1rem; text-align:center }
-footer { border-top:1px solid #d3d3c9; margin-top:1.5rem; padding-top:1rem; font-size:.92rem }
-.footer-links { display:flex; flex-direction:column; align-items:flex-start; gap:.25rem }
-.footer-links a { min-height:44px; display:inline-flex; align-items:center }
-footer a,summary { color:#345747; cursor:pointer }
-pre { white-space:pre-wrap; overflow-wrap:anywhere }
+@supports (height: 1svh) { :root { --top-gap: clamp(20px, 3svh, 40px); } }
+@media (max-width: 600px) { :root { --top-gap: 8px; } }
+@media (max-height: 500px) { :root { --top-gap: 6px; } }
 
-#update[hidden] { display: none }
-#update { max-width:100%; padding:8px 12px; border-radius:10px; background:#e5e5dc; overflow-wrap:anywhere }
-#update:disabled { opacity:.6 }
-#updateStatus:not(:empty) { display:block; margin-block:6px; font-size:.94rem }
-#offline { overflow-wrap:anywhere }
+html, body { margin: 0; padding: 0; min-height: 100vh; min-height: 100dvh; background: var(--bg); color: var(--ink); }
+body {
+  padding: calc(env(safe-area-inset-top, 0px) + var(--top-gap))
+           max(14px, env(safe-area-inset-right, 0px))
+           max(12px, env(safe-area-inset-bottom, 0px))
+           max(14px, env(safe-area-inset-left, 0px));
+  display: flex;
+  justify-content: center;
+}
 
-/* Keep the release chooser inside Help. Allow long labels and large text. */
-#versions { margin-block:1rem; border-block:1px solid var(--line,#d3d3c9); overflow-wrap:anywhere }
-#versions summary { display:list-item; margin:0; padding-block:12px; min-height:46px; font-weight:600; cursor:pointer }
-#versions[open] { padding-bottom:10px }
-#versions p { margin:6px 0 12px; font-size:.94rem; line-height:1.5 }
-.current-version { font-weight:600 }
-#pastVersions { list-style:none; padding:0; margin:0 }
-#pastVersions li { display:flex; align-items:center; gap:6px; padding:8px 0; border-top:1px solid var(--line,#d3d3c9); flex-wrap:wrap }
-#pastVersions div { flex:1 0 6rem; font-weight:600; font-variant-numeric:tabular-nums }
-#pastVersions time { display:block; font-weight:400; font-size:.85rem; color:var(--soft,inherit) }
-#pastVersions a,#allVersions { display:flex; align-items:center; justify-content:center; font:inherit; color:inherit; background:var(--line,#e5e5dc); text-decoration:none; padding:8px 12px; border-radius:12px; min-width:48px; min-height:44px; text-align:center; touch-action:manipulation }
-#pastVersions span { display:flex; flex-wrap:wrap; gap:6px; flex:2 0 max-content; max-width:100% }
-#pastVersions a { flex:1 0 auto; min-width:4rem; max-width:100%; overflow-wrap:break-word }
-#allVersions { width:100%; margin-top:4px; cursor:pointer }
-#versions [hidden] { display:none }
-#versions :focus-visible { outline:2px solid currentColor; outline-offset:-2px }
-#pastVersions a:active { opacity:.72 }
-#toast { display:none; position:fixed; inset:max(14px,env(safe-area-inset-top,0px)) auto auto 50%; transform:translateX(-50%); margin:0; padding:10px 16px; border:0; border-radius:999px; background:var(--ink); color:var(--surface); font-size:.94rem; max-width:min(92vw,24rem); text-align:center; box-shadow:0 6px 20px #0003; pointer-events:none; opacity:0; transition:opacity .18s ease }
-#toast:popover-open, #toast.show { display:block; opacity:1 }
+.app-shell { width: min(100%, 56rem); min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; }
+.brand { display: flex; align-items: baseline; gap: 8px; min-width: 0; flex-wrap: wrap; }
+.brand strong { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+.meta-line { font-size: 0.82rem; color: var(--soft); white-space: nowrap; user-select: text; -webkit-user-select: text; }
+.top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+button, select, #offline {
+  min-width: 44px; min-height: 44px; font: inherit; border: 0; border-radius: 10px;
+  background: var(--btn); color: inherit; padding: 8px 12px; cursor: pointer; touch-action: manipulation;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none;
+}
+button:disabled { opacity: 0.45; cursor: default; }
+button:active:not(:disabled) { filter: brightness(0.92); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.icon-btn { width: 44px; height: 44px; padding: 0; font-weight: 700; }
+.pill-btn { height: 44px; padding: 0 12px; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em; }
+.num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+
+.workspace { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 16px; align-items: start; min-width: 0; }
+.stage-col { position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; }
+
+.mobile-hud {
+  display: none; width: 100%; background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 5px 10px; align-items: center; justify-content: space-between; gap: 8px;
+}
+.mh-item { display: flex; flex-direction: column; min-width: 0; }
+.mh-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--soft); line-height: 1.1; }
+.mh-item output { font-size: 1.02rem; font-weight: 700; line-height: 1.2; }
+.mh-pause { width: 44px; height: 44px; padding: 0; flex-shrink: 0; }
+
+.stage-wrap {
+  position: relative; width: 100%; max-width: 440px; aspect-ratio: 1 / 1; max-height: min(440px, calc(100dvh - 170px));
+  background: var(--board-frame); border-radius: 14px; overflow: hidden; border: 2px solid var(--line);
+  user-select: none; -webkit-user-select: none; touch-action: manipulation;
+}
+#board { display: block; width: 100%; height: 100%; cursor: pointer; }
+
+.stage-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 14px; background: rgba(20, 24, 26, 0.56); }
+body[data-theme="lcd"] .stage-overlay { background: rgba(154, 168, 128, 0.8); }
+
+.overlay-card {
+  width: min(100%, 280px); max-height: 100%; overflow-y: auto; background: var(--surface); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 14px; padding: 16px 14px; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.overlay-kicker { margin: 0; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.overlay-title { margin: 0; font-size: 1.3rem; font-weight: 800; }
+.overlay-sub, .key-hint-inline { margin: 0; font-size: 0.84rem; color: var(--soft); }
+.badge-new { display: inline-block; padding: 2px 10px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; }
+.final-score { font-size: 2.2rem; font-weight: 800; line-height: 1.05; }
+.target-outcome { margin: 0; font-size: 0.84rem; font-weight: 700; color: var(--accent); }
+.overlay-actions { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.primary-btn { width: 100%; min-height: 46px; background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.secondary-btn { width: 100%; min-height: 44px; background: var(--btn); color: var(--ink); font-weight: 600; }
+
+.countdown-box { display: flex; align-items: center; justify-content: center; width: 80px; height: 80px; border-radius: 999px; background: var(--surface); border: 2px solid var(--accent); }
+.countdown-num { font-size: 2.3rem; font-weight: 800; color: var(--ink); line-height: 1; }
+
+.queue-bar {
+  width: min(100%, 440px); display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 6px 10px;
+}
+.queue-label { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; color: var(--soft); flex-shrink: 0; }
+#queueCanvas { flex: 0 1 220px; min-width: 0; max-width: 100%; aspect-ratio: 5 / 1; height: auto; border-radius: 8px; background: var(--board-frame); }
+.fast-btn { min-height: 44px; padding: 0 12px; font-size: 0.82rem; font-weight: 700; flex-shrink: 0; }
+.fast-btn.active { background: var(--accent); color: var(--accent-ink); }
+
+.side-panel { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; }
+.seg-group { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; background: var(--bg); padding: 4px; border-radius: 10px; }
+.seg-btn { min-height: 44px; padding: 6px 8px; background: transparent; font-size: 0.9rem; font-weight: 600; border-radius: 8px; }
+.seg-btn.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); }
+
+.seed-row { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; font-size: 0.82rem; color: var(--soft); }
+.seed-row code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.82rem; color: var(--ink); }
+.challenge-banner { margin-top: 8px; padding: 6px 10px; border-radius: 8px; background: var(--bg); border-inline-start: 3px solid var(--accent); display: flex; align-items: center; justify-content: space-between; font-size: 0.85rem; }
+
+.stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.stat-cell { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.stat-label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--soft); }
+.stat-num { font-size: 1.4rem; font-weight: 800; line-height: 1.15; }
+
+.action-card { display: flex; flex-direction: column; gap: 8px; }
+.action-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.share-btn { width: 100%; min-height: 44px; background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+
+.history-head { font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; }
+.recent-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.recent-list li { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.84rem; padding: 4px 0; border-top: 1px solid var(--line); }
+.recent-list li:first-child { border-top: 0; }
+.recent-tag { font-size: 0.72rem; color: var(--soft); text-transform: uppercase; }
+.recent-empty { margin: 4px 0 0; font-size: 0.82rem; color: var(--soft); }
+.desk-keys { margin: 10px 0 0; padding-top: 8px; border-top: 1px solid var(--line); font-size: 0.76rem; color: var(--soft); }
+
+dialog { color: var(--ink); width: min(92vw, 28rem); max-height: 86dvh; overflow: auto; border: 0; border-radius: 16px; background: var(--surface); padding: 20px; }
+dialog::backdrop { background: rgba(25, 32, 28, 0.45); }
+.dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+h2 { margin: 0; font-size: 1.2rem; }
+h3 { margin: 1rem 0 0.25rem; font-size: 0.95rem; }
+p { margin-top: 0.25rem; }
+.lang-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 0.75rem; }
+.lang-row label { font-weight: 600; flex: 0 0 auto; }
+#language { flex: 1 1 auto; min-width: min(7.4rem, 100%); max-width: 100%; white-space: nowrap; }
+.how-to { margin-top: 0.75rem; padding-top: 0.5rem; border-top: 1px solid var(--line); }
+.how-to ul { margin: 0.35rem 0 0; padding-inline-start: 1.2rem; font-size: 0.9rem; line-height: 1.5; }
+.how-to li { margin-bottom: 0.35rem; }
+#offline { display: block; margin-top: 1rem; text-align: center; overflow-wrap: anywhere; }
+#update[hidden] { display: none; }
+#update { max-width: 100%; padding: 8px 12px; border-radius: 10px; background: var(--btn); overflow-wrap: anywhere; margin-top: 0.75rem; }
+#update:disabled { opacity: 0.6; }
+#updateStatus:not(:empty) { display: block; margin-block: 6px; font-size: 0.92rem; }
+footer { border-top: 1px solid var(--line); margin-top: 1.25rem; padding-top: 0.85rem; font-size: 0.9rem; }
+.footer-links { display: flex; flex-direction: column; align-items: flex-start; gap: 0.2rem; }
+.footer-links a { min-height: 44px; display: inline-flex; align-items: center; }
+footer a, summary { color: var(--accent); cursor: pointer; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+#versions { margin-block: 1rem; border-block: 1px solid var(--line); overflow-wrap: anywhere; }
+#versions summary { display: list-item; margin: 0; padding-block: 12px; min-height: 46px; font-weight: 600; cursor: pointer; }
+#versions[open] { padding-bottom: 10px; }
+#versions p { margin: 6px 0 12px; font-size: 0.92rem; line-height: 1.5; }
+.current-version { font-weight: 600; }
+#pastVersions { list-style: none; padding: 0; margin: 0; }
+#pastVersions li { display: flex; align-items: center; gap: 6px; padding: 8px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+#pastVersions div { flex: 1 0 6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+#pastVersions time { display: block; font-weight: 400; font-size: 0.84rem; color: var(--soft); }
+#pastVersions a, #allVersions { display: flex; align-items: center; justify-content: center; font: inherit; color: inherit; background: var(--btn); text-decoration: none; padding: 8px 12px; border-radius: 10px; min-width: 48px; min-height: 44px; text-align: center; touch-action: manipulation; }
+#pastVersions span { display: flex; flex-wrap: wrap; gap: 6px; flex: 2 0 max-content; max-width: 100%; }
+#pastVersions a { flex: 1 0 auto; min-width: 4rem; max-width: 100%; overflow-wrap: break-word; }
+#allVersions { width: 100%; margin-top: 4px; cursor: pointer; }
+
+#toast {
+  display: none; position: fixed; inset: max(14px, env(safe-area-inset-top, 0px)) auto auto 50%;
+  transform: translateX(-50%); margin: 0; padding: 10px 16px; border: 0; border-radius: 999px;
+  background: var(--ink); color: var(--surface); font-size: 0.92rem; max-width: min(92vw, 24rem);
+  text-align: center; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2); pointer-events: none; opacity: 0; transition: opacity 0.18s ease;
+}
+#toast:popover-open, #toast.show { display: block; opacity: 1; }
+
+@media (max-width: 859px) {
+  .app-shell { gap: 8px; }
+  .topbar { min-height: 44px; }
+  .brand strong { font-size: 1.05rem; }
+  .meta-line { font-size: 0.74rem; }
+  .workspace { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .mobile-hud { display: flex; }
+  .stage-wrap { max-width: 100%; max-height: min(44dvh, 360px); width: auto; }
+  .queue-bar { width: 100%; }
+  .telemetry-card, .desk-keys, #pauseBtn { display: none; }
+  .side-panel { gap: 8px; }
+  .card { padding: 8px 10px; }
+  .action-card { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .action-row { display: contents; }
+}
+
+@media (max-height: 500px) and (min-width: 600px) {
+  body { padding-block: 4px; }
+  .app-shell { gap: 4px; }
+  .topbar { min-height: 44px; }
+  .workspace { grid-template-columns: minmax(0, 1fr) 290px; gap: 10px; align-items: stretch; }
+  .stage-col { gap: 6px; justify-content: center; }
+  .mobile-hud { display: none; }
+  .telemetry-card { display: block; }
+  .history-card, .seed-row { display: none; }
+  .stage-wrap { position: relative; max-height: calc(100dvh - 118px); width: auto; }
+  .stage-overlay { inset: 0; padding: 6px; border-radius: 12px; }
+  .overlay-card { width: 100%; padding: 8px 10px; gap: 5px; }
+  .overlay-title { font-size: 1.05rem; }
+  .overlay-sub, .key-hint-inline { font-size: 0.74rem; }
+  .final-score { font-size: 1.5rem; }
+  .primary-btn, .secondary-btn { min-height: 44px; padding: 4px 8px; font-size: 0.84rem; }
+  .queue-bar { padding: 4px 8px; }
+  .side-panel { gap: 5px; }
+  .card { padding: 6px 8px; }
+  .stat-grid { gap: 4px; }
+  .stat-num { font-size: 1.15rem; }
+  .action-card { display: flex; flex-direction: column; gap: 5px; }
+  .action-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+  #pauseBtn { display: inline-flex; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important; scroll-behavior: auto !important;
+  }
 }
 </style>
 </head>
-<body>
-  <main>
-    <header>
-      <strong dir="ltr">pipe-panic</strong>
-      <small id="version" dir="ltr"></small>
-      <button id="help" aria-label="Help" aria-haspopup="dialog">?</button>
+<body data-theme="geo">
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <strong data-text="appTitle">Pipe Panic</strong>
+        <span class="meta-line" dir="ltr"><small id="version"></small> · by TaiOne</span>
+      </div>
+      <div class="top-actions">
+        <button id="themeToggle" type="button" class="pill-btn" aria-label="Switch visual theme">GEO</button>
+        <button id="muteBtn" type="button" class="icon-btn" aria-label="Toggle sound" aria-pressed="false">
+          <svg id="iconSoundOn" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="iconSoundOff" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+        <button id="help" type="button" class="icon-btn" aria-label="Help" aria-haspopup="dialog">?</button>
+      </div>
     </header>
-    <output id="value" dir="ltr">0</output>
-    <section dir="ltr">
-      <button id="subtract" aria-label="−1">−</button>
-      <button id="add" aria-label="+1">+</button>
-    </section>
-    <button id="reset" data-text="clear">Clear</button>
-  </main>
+
+    <main class="workspace">
+      <section class="stage-col" aria-label="Pipe grid">
+        <div class="mobile-hud" aria-live="off">
+          <div class="mh-item">
+            <span class="mh-label" data-text="stage">Stage</span>
+            <output id="mStageVal" class="num" dir="ltr">1</output>
+          </div>
+          <div class="mh-item">
+            <span class="mh-label" data-text="pipes">Pipes</span>
+            <output id="mPipesVal" class="num" dir="ltr">0/10</output>
+          </div>
+          <div class="mh-item">
+            <span class="mh-label" data-text="score">Score</span>
+            <output id="mScoreVal" class="num" dir="ltr">0</output>
+          </div>
+          <button id="mPauseBtn" type="button" class="mh-pause" aria-label="Pause">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <line x1="9" y1="5" x2="9" y2="19"></line>
+              <line x1="15" y1="5" x2="15" y2="19"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="stage-wrap">
+          <canvas id="board" width="420" height="420" role="img" aria-label="Pipe Panic 7x7 grid"></canvas>
+
+          <div id="stageOverlay" class="stage-overlay">
+            <div id="panelIdle" class="overlay-card">
+              <p class="overlay-kicker" id="idleModeTag" data-text="endless">Endless</p>
+              <h1 class="overlay-title" data-text="appTitle">Pipe Panic</h1>
+              <p class="overlay-sub" data-text="tagline">Route the flow before it spills.</p>
+              <button id="startBtn" type="button" class="primary-btn" data-text="start">Start</button>
+              <p class="key-hint-inline" data-text="hintStart">Click/Tap Cell to Place · F Fast Flow</p>
+            </div>
+
+            <div id="panelPaused" class="overlay-card" hidden>
+              <h2 class="overlay-title" data-text="paused">Paused</h2>
+              <div class="overlay-actions">
+                <button id="resumeBtn" type="button" class="primary-btn" data-text="resume">Resume</button>
+                <button id="overlayRestartBtn" type="button" class="secondary-btn" data-text="restart">Restart</button>
+              </div>
+            </div>
+
+            <div id="panelCountdown" class="countdown-box" hidden>
+              <output id="countdownVal" class="countdown-num" dir="ltr">3</output>
+            </div>
+
+            <div id="panelStageClear" class="overlay-card" hidden>
+              <span class="badge-new" data-text="stageClear">Stage Clear</span>
+              <h2 class="overlay-title" id="clearStageTitle">Stage 1</h2>
+              <output id="clearScoreVal" class="final-score num" dir="ltr">0</output>
+              <button id="nextStageBtn" type="button" class="primary-btn" data-text="nextStage">Next Stage</button>
+            </div>
+
+            <div id="panelGameOver" class="overlay-card" hidden>
+              <span id="newBestBadge" class="badge-new" data-text="newBest" hidden>New Best</span>
+              <h2 class="overlay-title" data-text="gameOver">Flow Spilled</h2>
+              <output id="finalScoreVal" class="final-score num" dir="ltr">0</output>
+              <p id="targetOutcome" class="target-outcome" hidden></p>
+              <div class="overlay-actions">
+                <button id="retryBtn" type="button" class="primary-btn" data-text="playAgain">Play Again</button>
+                <button id="overlayShareBtn" type="button" class="secondary-btn" data-text="shareChallenge">Share</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="queue-bar">
+          <span class="queue-label" data-text="nextPipe">Next</span>
+          <canvas id="queueCanvas" width="220" height="44" role="img" aria-label="Upcoming pipes queue"></canvas>
+          <button id="fastBtn" type="button" class="fast-btn" aria-pressed="false" data-text="fastFlow">Fast ×4</button>
+        </div>
+      </section>
+
+      <aside class="side-panel" aria-label="Stats and controls">
+        <div class="card mode-card">
+          <div class="seg-group" role="group" aria-label="Game mode">
+            <button id="modeEndless" type="button" class="seg-btn active" aria-pressed="true" data-text="endless">Endless</button>
+            <button id="modeDaily" type="button" class="seg-btn" aria-pressed="false" data-text="daily">Daily</button>
+          </div>
+          <div class="seed-row">
+            <span class="seed-label" data-text="seed">Seed</span>
+            <code id="seedTag" class="num" dir="ltr">-</code>
+          </div>
+          <div id="challengeBanner" class="challenge-banner" hidden>
+            <span data-text="challengeTarget">Target</span>
+            <strong id="challengeTargetVal" class="num" dir="ltr">0</strong>
+          </div>
+        </div>
+
+        <div class="card telemetry-card">
+          <div class="stat-grid">
+            <div class="stat-cell">
+              <span class="stat-label" data-text="score">Score</span>
+              <output id="scoreVal" class="stat-num num" dir="ltr">0</output>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label" data-text="best">Best</span>
+              <output id="bestVal" class="stat-num num" dir="ltr">0</output>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label" data-text="pipes">Pipes</span>
+              <output id="pipesVal" class="stat-num num" dir="ltr">0/10</output>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label" data-text="timer">Flow In</span>
+              <output id="timerVal" class="stat-num num" dir="ltr">8.5s</output>
+            </div>
+          </div>
+        </div>
+
+        <div class="card action-card">
+          <div class="action-row">
+            <button id="pauseBtn" type="button" class="secondary-btn" data-text="pause">Pause</button>
+            <button id="restartBtn" type="button" class="secondary-btn" data-text="restart">Restart</button>
+          </div>
+          <button id="share" type="button" class="share-btn" data-text="shareChallenge">Share</button>
+        </div>
+
+        <div class="card history-card">
+          <div class="history-head"><span data-text="recentRuns">Recent Runs</span></div>
+          <ul id="recentList" class="recent-list"></ul>
+          <p id="recentEmpty" class="recent-empty" data-text="noRunsYet">Complete a run to log local history.</p>
+          <p class="desk-keys" data-text="deskKeys">Click/Tap Cell · F Fast Flow · P Pause</p>
+        </div>
+      </aside>
+    </main>
+  </div>
+
   <dialog aria-labelledby="guide">
-    <form method="dialog">
+    <form method="dialog" class="dialog-head">
       <h2 id="guide" data-text="help">Help</h2>
       <button id="close" aria-label="Close">×</button>
     </form>
@@ -108,7 +411,14 @@ pre { white-space:pre-wrap; overflow-wrap:anywhere }
       <label for="language" data-text="language">Language</label>
       <select id="language" aria-label="Language"></select>
     </div>
-    <button id="share" type="button" data-text="share">Share</button>
+    <div class="how-to">
+      <h3 data-text="howToTitle">How to play</h3>
+      <ul>
+        <li data-text="rulePlace">Tap any unfilled cell to place the leftmost pipe from the queue. Reach the target pipe count before the liquid spills.</li>
+        <li data-text="ruleCross">Cross (+) pipes can be traversed twice for a 250-point loop bonus; replacing an unused pipe costs 20 points.</li>
+        <li data-text="ruleFast">Activate Fast ×4 once your route is ready to rush the flow and double every pipe’s score.</li>
+      </ul>
+    </div>
     <p data-text="fixedVersion"></p>
     <footer>
       <p data-text="author"></p>
@@ -797,6 +1107,661 @@ const messages = {
   }
 };
 
+const gameMessages = {
+  "en": {
+    "appTitle": "Pipe Panic",
+    "endless": "Endless",
+    "daily": "Daily",
+    "seed": "Seed",
+    "challengeTarget": "Target",
+    "stage": "Stage",
+    "pipes": "Pipes",
+    "score": "Score",
+    "best": "Best",
+    "timer": "Flow In",
+    "nextPipe": "Next",
+    "fastFlow": "Fast ×4",
+    "start": "Start",
+    "pause": "Pause",
+    "resume": "Resume",
+    "restart": "Restart",
+    "paused": "Paused",
+    "stageClear": "Stage Clear",
+    "nextStage": "Next Stage",
+    "gameOver": "Flow Spilled",
+    "newBest": "New Best",
+    "playAgain": "Play Again",
+    "shareChallenge": "Share",
+    "recentRuns": "Recent Runs",
+    "noRunsYet": "Complete a run to log local history.",
+    "tagline": "Route the flow before it spills.",
+    "hintStart": "Click/Tap Cell to Place · F Fast Flow",
+    "deskKeys": "Click/Tap Cell · F Fast Flow · P Pause",
+    "targetBeaten": "Target beaten!",
+    "targetMissed": "Below target — try again",
+    "howToTitle": "How to play",
+    "rulePlace": "Tap any unfilled cell to place the leftmost pipe from the queue. Reach the target pipe count before the liquid spills.",
+    "ruleCross": "Cross (+) pipes can be traversed twice for a 250-point loop bonus; replacing an unused pipe costs 20 points.",
+    "ruleFast": "Activate Fast ×4 once your route is ready to rush the flow and double every pipe’s score."
+  },
+  "zh-TW": {
+    "appTitle": "管線危機",
+    "endless": "無盡",
+    "daily": "每日挑戰",
+    "seed": "種子",
+    "challengeTarget": "挑戰目標",
+    "stage": "關卡",
+    "pipes": "管數",
+    "score": "分數",
+    "best": "最佳",
+    "timer": "開流倒數",
+    "nextPipe": "預覽",
+    "fastFlow": "加速 ×4",
+    "start": "開始",
+    "pause": "暫停",
+    "resume": "繼續",
+    "restart": "重來",
+    "paused": "已暫停",
+    "stageClear": "過關！",
+    "nextStage": "下一關",
+    "gameOver": "液體溢出",
+    "newBest": "新紀錄",
+    "playAgain": "再玩一次",
+    "shareChallenge": "分享戰績",
+    "recentRuns": "最近紀錄",
+    "noRunsYet": "完成一局即可留下本機紀錄。",
+    "tagline": "趁液體流出前接好管線。",
+    "hintStart": "點擊空格放管 · F 鍵加速沖流",
+    "deskKeys": "點擊放管 · F 加速沖流 · P 暫停",
+    "targetBeaten": "超越挑戰目標！",
+    "targetMissed": "尚未達標，再試一次",
+    "howToTitle": "玩法說明",
+    "rulePlace": "點擊任意未流過的格子放置佇列最左側管件，在液體溢出前達成目標管數即可過關。",
+    "ruleCross": "十字雙通管可穿過兩次觸發 250 分迴路加分；覆蓋尚未流過的舊管扣 20 分。",
+    "ruleFast": "管路接好後可開啟「加速 ×4」快速沖流，期間每段管線分數雙倍計算。"
+  },
+  "zh-CN": {
+    "appTitle": "管线危机",
+    "endless": "无尽",
+    "daily": "每日挑战",
+    "seed": "种子",
+    "challengeTarget": "挑战目标",
+    "stage": "关卡",
+    "pipes": "管数",
+    "score": "分数",
+    "best": "最佳",
+    "timer": "开流倒数",
+    "nextPipe": "预览",
+    "fastFlow": "加速 ×4",
+    "start": "开始",
+    "pause": "暂停",
+    "resume": "继续",
+    "restart": "重来",
+    "paused": "已暂停",
+    "stageClear": "过关！",
+    "nextStage": "下一关",
+    "gameOver": "液体溢出",
+    "newBest": "新纪录",
+    "playAgain": "再玩一次",
+    "shareChallenge": "分享战绩",
+    "recentRuns": "最近记录",
+    "noRunsYet": "完成一局即可保存本地记录。",
+    "tagline": "趁液体流出前接好管线。",
+    "hintStart": "点击空格放管 · F 键加速冲流",
+    "deskKeys": "点击放管 · F 加速冲流 · P 暂停",
+    "targetBeaten": "超越挑战目标！",
+    "targetMissed": "尚未达标，再试一次",
+    "howToTitle": "玩法说明",
+    "rulePlace": "点击任意未流过的格子放置队列最左侧管件，在液体溢出前达到目标管数即可过关。",
+    "ruleCross": "十字双通管可穿过两次触发 250 分回路加分；覆盖未流过的旧管扣 20 分。",
+    "ruleFast": "管路接好后可开启“加速 ×4”快速冲流，期间每段管线分数翻倍。"
+  },
+  "ja": {
+    "appTitle": "パイプパニック",
+    "endless": "エンドレス",
+    "daily": "デイリー",
+    "seed": "シード",
+    "challengeTarget": "目標",
+    "stage": "ステージ",
+    "pipes": "本数",
+    "score": "スコア",
+    "best": "ベスト",
+    "timer": "開始まで",
+    "nextPipe": "次",
+    "fastFlow": "早送り ×4",
+    "start": "スタート",
+    "pause": "一時停止",
+    "resume": "再開",
+    "restart": "リスタート",
+    "paused": "一時停止中",
+    "stageClear": "クリア！",
+    "nextStage": "次のステージ",
+    "gameOver": "漏水終了",
+    "newBest": "新記録",
+    "playAgain": "もう一度",
+    "shareChallenge": "共有",
+    "recentRuns": "最近の記録",
+    "noRunsYet": "1プレイ完了すると履歴が残ります。",
+    "tagline": "あふれる前に配管をつなごう。",
+    "hintStart": "マスをクリック配置 · F 早送り",
+    "deskKeys": "クリック配置 · F 早送り · P 一時停止",
+    "targetBeaten": "目標達成！",
+    "targetMissed": "目標未達 — 再挑戦",
+    "howToTitle": "遊び方",
+    "rulePlace": "未通水のマスをクリックして左端のパイプを配置。漏れる前に目標本数へ到達しよう。",
+    "ruleCross": "十字パイプは2回通過で250点ループボーナス。未使用パイプの上書きは−20点。",
+    "ruleFast": "ルート完成後は早送り×4で一気に流し、通過スコアを2倍にできます。"
+  },
+  "ko": {
+    "appTitle": "파이프 패닉",
+    "endless": "무한",
+    "daily": "데일리",
+    "seed": "시드",
+    "challengeTarget": "목표",
+    "stage": "스테이지",
+    "pipes": "파이프",
+    "score": "점수",
+    "best": "최고",
+    "timer": "시작까지",
+    "nextPipe": "다음",
+    "fastFlow": "가속 ×4",
+    "start": "시작",
+    "pause": "일시정지",
+    "resume": "계속",
+    "restart": "다시 시작",
+    "paused": "일시정지",
+    "stageClear": "클리어!",
+    "nextStage": "다음 스테이지",
+    "gameOver": "유출 종료",
+    "newBest": "신기록",
+    "playAgain": "다시 플레이",
+    "shareChallenge": "공유",
+    "recentRuns": "최근 기록",
+    "noRunsYet": "플레이를 마치면 기록이 저장됩니다.",
+    "tagline": "넘치기 전에 파이프를 연결하세요.",
+    "hintStart": "칸 클릭 배치 · F 빠른 흐름",
+    "deskKeys": "클릭 배치 · F 가속 · P 일시정지",
+    "targetBeaten": "목표 돌파!",
+    "targetMissed": "목표 미달 — 다시 도전",
+    "howToTitle": "플레이 방법",
+    "rulePlace": "빈 칸을 눌러 대기열 맨 앞 파이프를 배치하고, 액체가 넘치기 전에 목표 개수에 도달하세요.",
+    "ruleCross": "십자(+) 파이프를 두 번 통과하면 250점 보너스! 미사용 파이프 교체는 −20점.",
+    "ruleFast": "경로가 완성되면 가속 ×4를 켜서 점수를 2배로 빠르게 획득하세요."
+  },
+  "es": {
+    "appTitle": "Pipe Panic",
+    "endless": "Infinito",
+    "daily": "Diario",
+    "seed": "Semilla",
+    "challengeTarget": "Meta",
+    "stage": "Nivel",
+    "pipes": "Tubos",
+    "score": "Puntos",
+    "best": "Mejor",
+    "timer": "Flujo en",
+    "nextPipe": "Cola",
+    "fastFlow": "Rápido ×4",
+    "start": "Iniciar",
+    "pause": "Pausa",
+    "resume": "Seguir",
+    "restart": "Reiniciar",
+    "paused": "En pausa",
+    "stageClear": "¡Nivel superado!",
+    "nextStage": "Siguiente nivel",
+    "gameOver": "Fuga",
+    "newBest": "Nuevo récord",
+    "playAgain": "Jugar de nuevo",
+    "shareChallenge": "Compartir",
+    "recentRuns": "Partidas recientes",
+    "noRunsYet": "Termina una partida para guardar historial.",
+    "tagline": "Conecta la tubería antes del derrame.",
+    "hintStart": "Toca celda para colocar · F Acelerar",
+    "deskKeys": "Clic colocar · F Acelerar · P Pausa",
+    "targetBeaten": "¡Meta superada!",
+    "targetMissed": "Por debajo — inténtalo otra vez",
+    "howToTitle": "Cómo jugar",
+    "rulePlace": "Toca cualquier celda libre para colocar el tubo izquierdo de la cola y alcanzar la meta.",
+    "ruleCross": "Los cruces (+) dan 250 puntos al pasar dos veces; reemplazar un tubo cuesta 20.",
+    "ruleFast": "Activa Rápido ×4 cuando tu ruta esté lista para duplicar los puntos."
+  },
+  "pt": {
+    "appTitle": "Pipe Panic",
+    "endless": "Infinito",
+    "daily": "Diário",
+    "seed": "Semente",
+    "challengeTarget": "Meta",
+    "stage": "Fase",
+    "pipes": "Canos",
+    "score": "Pontos",
+    "best": "Melhor",
+    "timer": "Fluxo em",
+    "nextPipe": "Fila",
+    "fastFlow": "Rápido ×4",
+    "start": "Iniciar",
+    "pause": "Pausar",
+    "resume": "Continuar",
+    "restart": "Reiniciar",
+    "paused": "Pausado",
+    "stageClear": "Fase concluída!",
+    "nextStage": "Próxima fase",
+    "gameOver": "Vazou!",
+    "newBest": "Novo recorde",
+    "playAgain": "Jogar novamente",
+    "shareChallenge": "Compartilhar",
+    "recentRuns": "Partidas recentes",
+    "noRunsYet": "Conclua uma partida para registrar histórico.",
+    "tagline": "Conecte os canos antes do vazamento.",
+    "hintStart": "Toque para colocar · F Acelerar",
+    "deskKeys": "Clique colocar · F Acelerar · P Pausar",
+    "targetBeaten": "Meta batida!",
+    "targetMissed": "Abaixo da meta — tente de novo",
+    "howToTitle": "Como jogar",
+    "rulePlace": "Toque em qualquer célula livre para colocar o próximo cano da fila antes do líquido vazar.",
+    "ruleCross": "Canos cruzados (+) rendem 250 pontos na segunda passagem; substituir custa 20.",
+    "ruleFast": "Ative Rápido ×4 para acelerar o fluxo e dobrar os pontos."
+  },
+  "fr": {
+    "appTitle": "Pipe Panic",
+    "endless": "Infini",
+    "daily": "Quotidien",
+    "seed": "Graine",
+    "challengeTarget": "Objectif",
+    "stage": "Niveau",
+    "pipes": "Tuyaux",
+    "score": "Score",
+    "best": "Record",
+    "timer": "Flux dans",
+    "nextPipe": "File",
+    "fastFlow": "Rapide ×4",
+    "start": "Démarrer",
+    "pause": "Pause",
+    "resume": "Reprendre",
+    "restart": "Recommencer",
+    "paused": "En pause",
+    "stageClear": "Niveau réussi !",
+    "nextStage": "Niveau suivant",
+    "gameOver": "Fuite !",
+    "newBest": "Nouveau record",
+    "playAgain": "Rejouer",
+    "shareChallenge": "Partager",
+    "recentRuns": "Parties récentes",
+    "noRunsYet": "Terminez une partie pour voir l’historique.",
+    "tagline": "Guidez le flux avant la fuite.",
+    "hintStart": "Cliquez pour poser · F Accélérer",
+    "deskKeys": "Clic poser · F Accélérer · P Pause",
+    "targetBeaten": "Objectif battu !",
+    "targetMissed": "Sous l’objectif — réessayez",
+    "howToTitle": "Règles du jeu",
+    "rulePlace": "Posez le premier tuyau de la file sur une case libre pour atteindre l’objectif avant la fuite.",
+    "ruleCross": "Les croix (+) rapportent 250 pts au 2e passage ; remplacer un tuyau coûte 20 pts.",
+    "ruleFast": "Activez Rapide ×4 pour accélérer le flux et doubler les points."
+  },
+  "de": {
+    "appTitle": "Pipe Panic",
+    "endless": "Endlos",
+    "daily": "Täglich",
+    "seed": "Seed",
+    "challengeTarget": "Ziel",
+    "stage": "Stufe",
+    "pipes": "Rohre",
+    "score": "Punkte",
+    "best": "Rekord",
+    "timer": "Start in",
+    "nextPipe": "Folge",
+    "fastFlow": "Turbo ×4",
+    "start": "Start",
+    "pause": "Pause",
+    "resume": "Weiter",
+    "restart": "Neustart",
+    "paused": "Pausiert",
+    "stageClear": "Stufe geschafft!",
+    "nextStage": "Nächste Stufe",
+    "gameOver": "Übergelaufen",
+    "newBest": "Neuer Rekord",
+    "playAgain": "Nochmal",
+    "shareChallenge": "Teilen",
+    "recentRuns": "Letzte Läufe",
+    "noRunsYet": "Schließe einen Lauf für den Verlauf ab.",
+    "tagline": "Leite den Fluss, bevor er ausläuft.",
+    "hintStart": "Feld anklicken · F Turbo",
+    "deskKeys": "Klick legen · F Turbo · P Pause",
+    "targetBeaten": "Ziel geschlagen!",
+    "targetMissed": "Unter dem Ziel — nochmal",
+    "howToTitle": "Spielanleitung",
+    "rulePlace": "Lege das vorderste Rohr auf freie Felder und erreiche die Zielanzahl vor dem Leck.",
+    "ruleCross": "Kreuzrohre (+) bringen beim 2. Durchfluss 250 Punkte; Ersetzen kostet 20.",
+    "ruleFast": "Schalte Turbo ×4 ein, um den Fluss zu beschleunigen und doppelt zu punkten."
+  },
+  "it": {
+    "appTitle": "Pipe Panic",
+    "endless": "Infinito",
+    "daily": "Giornaliero",
+    "seed": "Seme",
+    "challengeTarget": "Obiettivo",
+    "stage": "Livello",
+    "pipes": "Tubi",
+    "score": "Punti",
+    "best": "Record",
+    "timer": "Flusso tra",
+    "nextPipe": "Coda",
+    "fastFlow": "Veloce ×4",
+    "start": "Avvia",
+    "pause": "Pausa",
+    "resume": "Riprendi",
+    "restart": "Ricomincia",
+    "paused": "In pausa",
+    "stageClear": "Livello superato!",
+    "nextStage": "Livello successivo",
+    "gameOver": "Perdita!",
+    "newBest": "Nuovo record",
+    "playAgain": "Rigioca",
+    "shareChallenge": "Condividi",
+    "recentRuns": "Corse recenti",
+    "noRunsYet": "Completa una partita per salvare lo storico.",
+    "tagline": "Collega i tubi prima della perdita.",
+    "hintStart": "Tocca cella · F Flusso veloce",
+    "deskKeys": "Clic piazza · F Veloce · P Pausa",
+    "targetBeaten": "Obiettivo superato!",
+    "targetMissed": "Sotto l’obiettivo — riprova",
+    "howToTitle": "Come giocare",
+    "rulePlace": "Posiziona il tubo a sinistra della coda sulle celle libere per raggiungere l’obiettivo.",
+    "ruleCross": "I tubi a croce (+) valgono 250 punti al secondo passaggio; sostituire costa 20.",
+    "ruleFast": "Attiva Veloce ×4 per accelerare il flusso e raddoppiare i punti."
+  },
+  "ru": {
+    "appTitle": "Pipe Panic",
+    "endless": "Бесконечно",
+    "daily": "Ежедневный",
+    "seed": "Сид",
+    "challengeTarget": "Цель",
+    "stage": "Этап",
+    "pipes": "Трубы",
+    "score": "Счёт",
+    "best": "Рекорд",
+    "timer": "Пуск через",
+    "nextPipe": "Далее",
+    "fastFlow": "Ускор. ×4",
+    "start": "Старт",
+    "pause": "Пауза",
+    "resume": "Продолжить",
+    "restart": "Заново",
+    "paused": "Пауза",
+    "stageClear": "Этап пройден!",
+    "nextStage": "Следующий этап",
+    "gameOver": "Протечка!",
+    "newBest": "Новый рекорд",
+    "playAgain": "Ещё раз",
+    "shareChallenge": "Поделиться",
+    "recentRuns": "Недавние игры",
+    "noRunsYet": "Завершите игру для записи в историю.",
+    "tagline": "Проложите трубы до утечки потока.",
+    "hintStart": "Клик по клетке · F Ускорить",
+    "deskKeys": "Клик ставить · F Ускор. · P Пауза",
+    "targetBeaten": "Цель побита!",
+    "targetMissed": "Ниже цели — попробуйте ещё",
+    "howToTitle": "Как играть",
+    "rulePlace": "Размещайте левую трубу из очереди на свободные клетки и достигните цели до протечки.",
+    "ruleCross": "Крестовины (+) дают 250 очков за двойной проход; замена трубы стоит 20 очков.",
+    "ruleFast": "Включите Ускор. ×4 для быстрой прокачки и удвоения очков."
+  },
+  "tr": {
+    "appTitle": "Pipe Panic",
+    "endless": "Sonsuz",
+    "daily": "Günlük",
+    "seed": "Tohum",
+    "challengeTarget": "Hedef",
+    "stage": "Bölüm",
+    "pipes": "Boru",
+    "score": "Puan",
+    "best": "En İyi",
+    "timer": "Akışa",
+    "nextPipe": "Sıra",
+    "fastFlow": "Hızlı ×4",
+    "start": "Başla",
+    "pause": "Duraklat",
+    "resume": "Devam",
+    "restart": "Yeniden",
+    "paused": "Duraklatıldı",
+    "stageClear": "Bölüm Geçildi!",
+    "nextStage": "Sonraki Bölüm",
+    "gameOver": "Sızıntı!",
+    "newBest": "Yeni Rekor",
+    "playAgain": "Tekrar Oyna",
+    "shareChallenge": "Paylaş",
+    "recentRuns": "Son Oyunlar",
+    "noRunsYet": "Geçmiş için bir tur tamamla.",
+    "tagline": "Taşmadan önce boruları döşe.",
+    "hintStart": "Hücreye tıkla · F Hızlı Akış",
+    "deskKeys": "Tıkla yerleştir · F Hızlı · P Duraklat",
+    "targetBeaten": "Hedef aşıldı!",
+    "targetMissed": "Hedefin altında — tekrar dene",
+    "howToTitle": "Nasıl oynanır",
+    "rulePlace": "Sıradaki en sol boruyu boş hücrelere koy ve sıvı taşmadan hedef boru sayısına ulaş.",
+    "ruleCross": "Artı (+) borular ikinci geçişte 250 puan verir; boru değiştirmek 20 puan düşer.",
+    "ruleFast": "Hattın hazır olunca Hızlı ×4 açarak akışı hızlandır ve puanı ikiye katla."
+  },
+  "ar": {
+    "appTitle": "Pipe Panic",
+    "endless": "لا نهائي",
+    "daily": "يومي",
+    "seed": "البذرة",
+    "challengeTarget": "الهدف",
+    "stage": "المرحلة",
+    "pipes": "الأنابيب",
+    "score": "النقاط",
+    "best": "الأفضل",
+    "timer": "التدفق خلال",
+    "nextPipe": "التالي",
+    "fastFlow": "سريع ×4",
+    "start": "ابدأ",
+    "pause": "إيقاف",
+    "resume": "متابعة",
+    "restart": "إعادة",
+    "paused": "متوقف",
+    "stageClear": "تم اجتياز المرحلة!",
+    "nextStage": "المرحلة التالية",
+    "gameOver": "تسرّب السائل!",
+    "newBest": "رقم جديد",
+    "playAgain": "العب مجددًا",
+    "shareChallenge": "مشاركة",
+    "recentRuns": "الجولات الأخيرة",
+    "noRunsYet": "أكمل جولة لحفظ السجل المحلي.",
+    "tagline": "مدّد الأنابيب قبل تسرّب السائل.",
+    "hintStart": "انقر لوضع الأنبوب · F تسريع",
+    "deskKeys": "انقر للوضع · F تسريع · P إيقاف",
+    "targetBeaten": "تجاوزت الهدف!",
+    "targetMissed": "أقل من الهدف — حاول مجددًا",
+    "howToTitle": "طريقة اللعب",
+    "rulePlace": "انقر على أي خلية فارغة لوضع أول أنبوب في الصف وبلوغ العدد المطلوب قبل التسرب.",
+    "ruleCross": "أنابيب التقاطع (+) تمنح 250 نقطة عند العبور مرتين؛ استبدال أنبوب يكلف 20 نقطة.",
+    "ruleFast": "فعّل سريع ×4 لتسريع التدفق ومضاعفة نقاط كل أنبوب."
+  },
+  "hi": {
+    "appTitle": "Pipe Panic",
+    "endless": "अनंत",
+    "daily": "दैनिक",
+    "seed": "सीड",
+    "challengeTarget": "लक्ष्य",
+    "stage": "स्तर",
+    "pipes": "पाइप",
+    "score": "स्कोर",
+    "best": "सर्वश्रेष्ठ",
+    "timer": "प्रवाह में",
+    "nextPipe": "अगला",
+    "fastFlow": "तेज़ ×4",
+    "start": "शुरू करें",
+    "pause": "रोकें",
+    "resume": "जारी रखें",
+    "restart": "फिर शुरू",
+    "paused": "रुका हुआ",
+    "stageClear": "स्तर पूरा!",
+    "nextStage": "अगला स्तर",
+    "gameOver": "रिसाव!",
+    "newBest": "नया रिकॉर्ड",
+    "playAgain": "फिर खेलें",
+    "shareChallenge": "साझा करें",
+    "recentRuns": "हाल के खेल",
+    "noRunsYet": "इतिहास देखने के लिए एक खेल पूरा करें।",
+    "tagline": "बहाव फैलने से पहले पाइप जोड़ें।",
+    "hintStart": "पाइप रखने को टैप करें · F तेज़ प्रवाह",
+    "deskKeys": "क्लिक रखें · F तेज़ · P रोकें",
+    "targetBeaten": "लक्ष्य पार!",
+    "targetMissed": "लक्ष्य से कम — फिर कोशिश करें",
+    "howToTitle": "कैसे खेलें",
+    "rulePlace": "कतार से बायाँ पाइप रखने के लिए खाली सेल पर टैप करें और रिसाव से पहले लक्ष्य पूरा करें।",
+    "ruleCross": "क्रॉस (+) पाइप से दो बार गुजरने पर 250 बोनस; पाइप बदलने पर 20 अंक कटते हैं।",
+    "ruleFast": "रास्ता तैयार होने पर तेज़ ×4 चालू कर दोहरा स्कोर कमाएँ।"
+  },
+  "bn": {
+    "appTitle": "Pipe Panic",
+    "endless": "অসীম",
+    "daily": "দৈনিক",
+    "seed": "সিড",
+    "challengeTarget": "লক্ষ্য",
+    "stage": "ধাপ",
+    "pipes": "পাইপ",
+    "score": "স্কোর",
+    "best": "সেরা",
+    "timer": "প্রবাহ শুরু",
+    "nextPipe": "পরবর্তী",
+    "fastFlow": "দ্রুত ×4",
+    "start": "শুরু",
+    "pause": "বিরতি",
+    "resume": "চালিয়ে যান",
+    "restart": "আবার শুরু",
+    "paused": "বিরতি",
+    "stageClear": "ধাপ সম্পন্ন!",
+    "nextStage": "পরবর্তী ধাপ",
+    "gameOver": "তরল উপচে পড়েছে!",
+    "newBest": "নতুন রেকর্ড",
+    "playAgain": "আবার খেলুন",
+    "shareChallenge": "শেয়ার",
+    "recentRuns": "সাম্প্রতিক খেলা",
+    "noRunsYet": "ইতিহাস দেখতে একটি খেলা সম্পন্ন করুন।",
+    "tagline": "উপচে পড়ার আগেই পাইপ জুড়ুন।",
+    "hintStart": "ঘরে ট্যাপ করে বসান · F দ্রুত প্রবাহ",
+    "deskKeys": "ক্লিক বসান · F দ্রুত · P বিরতি",
+    "targetBeaten": "লক্ষ্য অতিক্রম!",
+    "targetMissed": "লক্ষ্যের নিচে — আবার চেষ্টা করুন",
+    "howToTitle": "খেলার নিয়ম",
+    "rulePlace": "সারির বামের পাইপ বসাতে খালি ঘরে ট্যাপ করুন এবং উপচে পড়ার আগে লক্ষ্য পূরণ করুন।",
+    "ruleCross": "ক্রস (+) পাইপ দুবার পার হলে ২৫০ বোনাস; পাইপ বদলালে ২০ পয়েন্ট কাটা যায়।",
+    "ruleFast": "পথ তৈরি হলে দ্রুত ×4 চালু করে দ্বিগুণ স্কোর নিন।"
+  },
+  "id": {
+    "appTitle": "Pipe Panic",
+    "endless": "Tanpa Batas",
+    "daily": "Harian",
+    "seed": "Benih",
+    "challengeTarget": "Target",
+    "stage": "Tahap",
+    "pipes": "Pipa",
+    "score": "Skor",
+    "best": "Terbaik",
+    "timer": "Alir dlm",
+    "nextPipe": "Antre",
+    "fastFlow": "Cepat ×4",
+    "start": "Mulai",
+    "pause": "Jeda",
+    "resume": "Lanjut",
+    "restart": "Ulang",
+    "paused": "Dijeda",
+    "stageClear": "Tahap Selesai!",
+    "nextStage": "Tahap Berikut",
+    "gameOver": "Tumpah!",
+    "newBest": "Rekor Baru",
+    "playAgain": "Main Lagi",
+    "shareChallenge": "Bagikan",
+    "recentRuns": "Riwayat Terbaru",
+    "noRunsYet": "Selesaikan satu sesi untuk mencatat riwayat.",
+    "tagline": "Sambung pipa sebelum cairan tumpah.",
+    "hintStart": "Ketuk sel untuk pasang · F Cepat",
+    "deskKeys": "Klik pasang · F Cepat · P Jeda",
+    "targetBeaten": "Target terlampaui!",
+    "targetMissed": "Di bawah target — coba lagi",
+    "howToTitle": "Cara bermain",
+    "rulePlace": "Ketuk sel kosong untuk memasang pipa terkiri dari antrean hingga mencapai target.",
+    "ruleCross": "Pipa silang (+) memberi bonus 250 saat dilalui dua kali; mengganti pipa −20 poin.",
+    "ruleFast": "Aktifkan Cepat ×4 untuk mempercepat aliran dan menggandakan skor."
+  },
+  "vi": {
+    "appTitle": "Pipe Panic",
+    "endless": "Vô tận",
+    "daily": "Hằng ngày",
+    "seed": "Hạt giống",
+    "challengeTarget": "Mục tiêu",
+    "stage": "Màn",
+    "pipes": "Ống",
+    "score": "Điểm",
+    "best": "Tốt nhất",
+    "timer": "Chảy sau",
+    "nextPipe": "Kế tiếp",
+    "fastFlow": "Nhanh ×4",
+    "start": "Bắt đầu",
+    "pause": "Tạm dừng",
+    "resume": "Tiếp tục",
+    "restart": "Chơi lại",
+    "paused": "Đã tạm dừng",
+    "stageClear": "Qua màn!",
+    "nextStage": "Màn tiếp",
+    "gameOver": "Tràn nước!",
+    "newBest": "Kỷ lục mới",
+    "playAgain": "Chơi lại",
+    "shareChallenge": "Chia sẻ",
+    "recentRuns": "Lượt gần đây",
+    "noRunsYet": "Hoàn thành một lượt để lưu lịch sử.",
+    "tagline": "Nối ống kịp lúc trước khi tràn.",
+    "hintStart": "Chạm ô để đặt ống · F Xả nhanh",
+    "deskKeys": "Nhấp đặt · F Nhanh · P Tạm dừng",
+    "targetBeaten": "Vượt mục tiêu!",
+    "targetMissed": "Chưa đạt mục tiêu — thử lại",
+    "howToTitle": "Cách chơi",
+    "rulePlace": "Chạm ô trống để đặt ống ngoài cùng bên trái trong hàng đợi trước khi nước tràn.",
+    "ruleCross": "Ống chữ thập (+) đi qua 2 lần thưởng 250 điểm; thay ống chưa dùng tốn 20 điểm.",
+    "ruleFast": "Bật Nhanh ×4 khi đã nối xong đường ống để nhân đôi điểm mỗi đoạn."
+  },
+  "th": {
+    "appTitle": "Pipe Panic",
+    "endless": "ไร้ขีดจำกัด",
+    "daily": "รายวัน",
+    "seed": "ซี้ด",
+    "challengeTarget": "เป้าหมาย",
+    "stage": "ด่าน",
+    "pipes": "ท่อ",
+    "score": "คะแนน",
+    "best": "ดีที่สุด",
+    "timer": "ไหลใน",
+    "nextPipe": "ถัดไป",
+    "fastFlow": "เร่ง ×4",
+    "start": "เริ่ม",
+    "pause": "หยุดชั่วคราว",
+    "resume": "เล่นต่อ",
+    "restart": "เริ่มใหม่",
+    "paused": "หยุดชั่วคราว",
+    "stageClear": "ผ่านด่าน!",
+    "nextStage": "ด่านถัดไป",
+    "gameOver": "น้ำรั่วแล้ว!",
+    "newBest": "สถิติใหม่",
+    "playAgain": "เล่นอีกครั้ง",
+    "shareChallenge": "แชร์",
+    "recentRuns": "สถิติล่าสุด",
+    "noRunsYet": "เล่นจบหนึ่งรอบเพื่อบันทึกประวัติ",
+    "tagline": "ต่อท่อให้ทันก่อนของเหลวรั่วไหล",
+    "hintStart": "แตะช่องเพื่อวางท่อ · F เร่งความเร็ว",
+    "deskKeys": "คลิกวางท่อ · F เร่ง · P หยุด",
+    "targetBeaten": "ทำลายเป้าหมายแล้ว!",
+    "targetMissed": "ยังไม่ถึงเป้าหมาย ลองอีกครั้ง",
+    "howToTitle": "วิธีเล่น",
+    "rulePlace": "แตะช่องว่างเพื่อวางท่อซ้ายสุดในคิว ให้ครบจำนวนท่อเป้าหมายก่อนน้ำรั่ว",
+    "ruleCross": "ท่อกากบาท (+) ไหลผ่านสองครั้งรับโบนัส 250 คะแนน วางทับท่อเดิมหัก 20",
+    "ruleFast": "เปิด เร่ง ×4 เมื่อต่อเส้นทางพร้อมแล้วเพื่อเร่งน้ำและรับคะแนนสองเท่า"
+  }
+};
+
+for (const [lang, extra] of Object.entries(gameMessages)) {
+  if (messages[lang]) Object.assign(messages[lang], extra);
+}
+
 function matchLanguage(tag) {
   if (!tag) return;
   const [base, ...parts] = tag.toLowerCase().replaceAll('_', '-').split('-');
@@ -818,90 +1783,656 @@ if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, d
 <script>
 'use strict';
 
-const el = id => document.getElementById(id);
-const storageKey = 'pipe-panic.language';
-const language = el('language');
-const dialog = document.querySelector('dialog');
-const toast = el('toast');
-let toastTimer = 0;
-function showToast(message, durationMs = 1800) {
-  if (!toast) return;
-  clearTimeout(toastTimer);
-  toast.textContent = String(message ?? '');
-  if (typeof toast.showPopover === 'function') {
-    try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
-    try { toast.showPopover(); } catch {}
-  }
-  toast.classList.add('show');
-  toastTimer = setTimeout(() => {
-    toast.classList.remove('show');
-    if (typeof toast.hidePopover === 'function') {
-      try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
-    }
-  }, durationMs);
-}
-let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
-try { choice ||= matchLanguage(localStorage.getItem(storageKey)); } catch {}
-el('version').textContent = RELEASE;
-language.add(new Option('', 'auto'));
-for (const [code, text] of Object.entries(messages)) language.add(new Option(text.name,code));
+(function (root) {
+  const FIXED_DT = 1 / 60;
+  const ROWS = 7;
+  const COLS = 7;
+  // Directions: 0=N, 1=E, 2=S, 3=W
+  const DR = [-1, 0, 1, 0];
+  const DC = [0, 1, 0, -1];
+  const OPP = [2, 3, 0, 1];
 
-function translate() {
-  const code = choice || detectLanguage(navigator.languages, navigator.language);
-  const t = messages[code];
-  document.documentElement.lang = code;
-  document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
-  language.options[0].textContent = t.auto;
-  language.value = choice || 'auto';
-  for (const id of ['language','help','close']) el(id).setAttribute('aria-label',t[id]);
-  for (const node of document.querySelectorAll('[data-text]')) node.textContent = t[node.dataset.text];
-  const moreApps = el('moreApps');
-  if (moreApps) moreApps.setAttribute('aria-label', t.moreAppsAria);
-  const fb = el('feedback');
-  if (fb) {
-    const ver = typeof RELEASE === 'string' ? RELEASE : '';
-    const params = new URLSearchParams({ app: 'pipe-panic', v: ver, lang: code });
-    fb.setAttribute('href', 'https://peterkuo.github.io/webApps/feedback/?' + params.toString());
+  // Pipe types:
+  // 'H' (E-W), 'V' (N-S), 'NE' (N-E), 'NW' (N-W), 'SE' (S-E), 'SW' (S-W), 'X' (Cross: N-S & E-W)
+  const PIPE_TYPES = ['H', 'V', 'NE', 'NW', 'SE', 'SW', 'X'];
+  const CONNECT = {
+    H: { 1: 3, 3: 1 },
+    V: { 0: 2, 2: 0 },
+    NE: { 0: 1, 1: 0 },
+    NW: { 0: 3, 3: 0 },
+    SE: { 2: 1, 1: 2 },
+    SW: { 2: 3, 3: 2 },
+    X: { 0: 2, 2: 0, 1: 3, 3: 1 }
+  };
+
+  function hashSeed(str) {
+    let h = 2166136261 >>> 0;
+    const s = String(str ?? 'pipe-panic');
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h || 1;
   }
-}
-language.onchange = () => {
-  choice = matchLanguage(language.value);
-  try {
-    if (choice) localStorage.setItem(storageKey, choice);
-    else localStorage.removeItem(storageKey);
-  } catch {}
-  if (location.protocol !== 'file:') {
-    const url = new URL(location.href);
-    url.searchParams.delete('lang');
-    history.replaceState(null,'',url);
+
+  function createRng(seedValue) {
+    let a = typeof seedValue === 'number' ? (seedValue >>> 0) || 1 : hashSeed(seedValue);
+    return function next() {
+      a = (a + 0x6d2b79f5) >>> 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
   }
-  translate();
-};
-window.addEventListener('languagechange',()=>{ if (!choice) translate(); });
-el('help').onclick = () => dialog.showModal();
-const shareBtn = el('share');
-if (shareBtn) {
-  // For result/interactive apps, move #share to the main page and include a readable summary (R053/R102).
-  shareBtn.onclick = async () => {
-    const code = choice || detectLanguage(navigator.languages, navigator.language);
-    const t = messages[code];
-    const url = /^https?:$/.test(location.protocol) ? location.origin + location.pathname : '';
-    const title = document.title;
-    const summary = url ? `${title} — ${url}` : title;
-    if (typeof navigator.share === 'function') {
+
+  function todaySeed(date = new Date()) {
+    const y = date.getFullYear();
+    const m = String(date.getMonth() + 1).padStart(2, '0');
+    const d = String(date.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+
+  function nextPipe(rng) {
+    const r = rng();
+    if (r < 0.14) return 'X';
+    return PIPE_TYPES[Math.floor(rng() * 6)];
+  }
+
+  function createCell() {
+    return { type: null, locked: false, fillH: 0, fillV: 0, fill: 0, usedCount: 0, enterDir: -1, exitDir: -1, isStart: false };
+  }
+
+  function setupStage(state, stage) {
+    const rng = state._rng;
+    state.stage = stage;
+    state.targetPipes = 10 + (stage - 1) * 3;
+    state.pipesFilled = 0;
+    state.fastFlow = false;
+    state.delayTimer = Math.max(4.5, 8.5 - (stage - 1) * 0.5);
+    state.flowSpeed = 0.42 + Math.min(0.45, (stage - 1) * 0.055); // tiles/sec
+
+    state.grid = Array.from({ length: ROWS * COLS }, createCell);
+
+    // Pick start cell away from edges so player always has room
+    const sr = 1 + Math.floor(rng() * (ROWS - 2));
+    const sc = 1 + Math.floor(rng() * (COLS - 2));
+    const sdir = Math.floor(rng() * 4);
+    state.startR = sr;
+    state.startC = sc;
+    state.startDir = sdir;
+    const startCell = state.grid[sr * COLS + sc];
+    startCell.isStart = true;
+    startCell.locked = true;
+    startCell.exitDir = sdir;
+    startCell.fill = 0;
+
+    state.flowR = sr;
+    state.flowC = sc;
+    state.flowEnter = OPP[sdir];
+    state.flowExit = sdir;
+    state.flowProg = 0;
+
+    state.queue = [];
+    for (let i = 0; i < 5; i++) state.queue.push(nextPipe(rng));
+  }
+
+  function createInitialState(options = {}) {
+    const mode = options.mode === 'daily' ? 'daily' : 'endless';
+    const seed = options.seed ? String(options.seed) : (mode === 'daily' ? todaySeed() : `P${Math.floor(Math.random() * 1e9).toString(36)}`);
+    const state = {
+      status: 'idle', // 'idle' | 'playing' | 'paused' | 'countdown' | 'stageclear' | 'gameover'
+      mode,
+      seed,
+      targetScore: Number(options.targetScore) > 0 ? Math.floor(Number(options.targetScore)) : 0,
+      score: 0,
+      stage: 1,
+      targetPipes: 10,
+      pipesFilled: 0,
+      fastFlow: false,
+      delayTimer: 8.5,
+      flowSpeed: 0.42,
+      countdown: 0,
+      grid: [],
+      queue: [],
+      startR: 3,
+      startC: 3,
+      startDir: 1,
+      flowR: 3,
+      flowC: 3,
+      flowEnter: 3,
+      flowExit: 1,
+      flowProg: 0,
+      events: [],
+      _rng: createRng(seed)
+    };
+    setupStage(state, 1);
+    return state;
+  }
+
+  function startRun(state, options = {}) {
+    const mode = options.mode || state.mode || 'endless';
+    const seed = options.seed
+      ? String(options.seed)
+      : (mode === 'daily' ? todaySeed() : `P${Math.floor(Math.random() * 1e9).toString(36)}`);
+    const next = createInitialState({
+      mode,
+      seed,
+      targetScore: options.targetScore !== undefined ? options.targetScore : state.targetScore
+    });
+    next.status = 'playing';
+    return next;
+  }
+
+  function nextStage(state) {
+    if (state.status !== 'stageclear') return false;
+    setupStage(state, state.stage + 1);
+    state.status = 'playing';
+    return true;
+  }
+
+  function pauseGame(state) {
+    if (state.status !== 'playing') return false;
+    state.status = 'paused';
+    return true;
+  }
+
+  function resumeGame(state, withCountdown = true) {
+    if (state.status !== 'paused') return false;
+    if (withCountdown) {
+      state.status = 'countdown';
+      state.countdown = 1.35;
+    } else {
+      state.status = 'playing';
+    }
+    return true;
+  }
+
+  function placePipe(state, r, c) {
+    if (state.status !== 'playing') return false;
+    if (r < 0 || r >= ROWS || c < 0 || c >= COLS) return false;
+    const cell = state.grid[r * COLS + c];
+    if (cell.locked || cell.isStart) return false;
+    const replacing = cell.type !== null;
+    cell.type = state.queue.shift();
+    state.queue.push(nextPipe(state._rng));
+    if (replacing) state.score = Math.max(0, state.score - 20);
+    state.events.push({ type: 'place', replacing });
+    return true;
+  }
+
+  function toggleFastFlow(state) {
+    if (state.status !== 'playing') return false;
+    state.fastFlow = !state.fastFlow;
+    if (state.fastFlow && state.delayTimer > 0) state.delayTimer = 0;
+    return true;
+  }
+
+  function stepFixed(state, dt = FIXED_DT) {
+    state.events = [];
+    if (state.status !== 'playing' && state.status !== 'countdown') return state;
+
+    if (state.status === 'countdown') {
+      const prevBeat = Math.ceil(state.countdown / 0.45);
+      state.countdown = Math.max(0, state.countdown - dt);
+      const nextBeat = Math.ceil(state.countdown / 0.45);
+      if (state.countdown <= 0) state.status = 'playing';
+      else if (nextBeat < prevBeat) state.events.push({ type: 'countdown', beat: nextBeat });
+      return state;
+    }
+
+    if (state.delayTimer > 0) {
+      state.delayTimer = Math.max(0, state.delayTimer - dt);
+      return state;
+    }
+
+    const mult = state.fastFlow ? 4.2 : 1;
+    state.flowProg += state.flowSpeed * mult * dt;
+
+    const curCell = state.grid[state.flowR * COLS + state.flowC];
+    if (curCell.isStart) {
+      curCell.fill = Math.min(1, state.flowProg);
+    } else if (curCell.type === 'X') {
+      const isHoriz = state.flowEnter === 1 || state.flowEnter === 3;
+      if (isHoriz) curCell.fillH = Math.min(1, state.flowProg);
+      else curCell.fillV = Math.min(1, state.flowProg);
+    } else {
+      curCell.fill = Math.min(1, state.flowProg);
+    }
+
+    while (state.flowProg >= 1) {
+      state.flowProg -= 1;
+      const nr = state.flowR + DR[state.flowExit];
+      const nc = state.flowC + DC[state.flowExit];
+      if (nr < 0 || nr >= ROWS || nc < 0 || nc >= COLS) {
+        finishFlow(state);
+        return state;
+      }
+      const nextCell = state.grid[nr * COLS + nc];
+      const enterDir = OPP[state.flowExit];
+      const map = nextCell.type ? CONNECT[nextCell.type] : null;
+      if (!map || map[enterDir] === undefined) {
+        finishFlow(state);
+        return state;
+      }
+      // Prevent re-entering already used axis
+      if (nextCell.type === 'X') {
+        const isHoriz = enterDir === 1 || enterDir === 3;
+        if ((isHoriz && nextCell.fillH >= 1) || (!isHoriz && nextCell.fillV >= 1)) {
+          finishFlow(state);
+          return state;
+        }
+      } else if (nextCell.locked) {
+        finishFlow(state);
+        return state;
+      }
+
+      nextCell.locked = true;
+      nextCell.enterDir = enterDir;
+      nextCell.exitDir = map[enterDir];
+      nextCell.usedCount += 1;
+      state.flowR = nr;
+      state.flowC = nc;
+      state.flowEnter = enterDir;
+      state.flowExit = map[enterDir];
+      state.pipesFilled += 1;
+
+      const isCrossBonus = nextCell.type === 'X' && nextCell.usedCount === 2;
+      const pts = (isCrossBonus ? 250 : 100) * (state.fastFlow ? 2 : 1);
+      state.score += pts;
+      state.events.push({ type: isCrossBonus ? 'cross' : 'flow', pts });
+    }
+    return state;
+  }
+
+  function finishFlow(state) {
+    if (state.pipesFilled >= state.targetPipes) {
+      state.score += 300;
+      state.status = 'stageclear';
+      state.events.push({ type: 'stageclear', stage: state.stage });
+    } else {
+      state.status = 'gameover';
+      state.events.push({ type: 'gameover', score: state.score });
+    }
+  }
+
+  const api = {
+    FIXED_DT,
+    ROWS,
+    COLS,
+    PIPE_TYPES,
+    CONNECT,
+    hashSeed,
+    todaySeed,
+    createInitialState,
+    startRun,
+    nextStage,
+    pauseGame,
+    resumeGame,
+    placePipe,
+    toggleFastFlow,
+    stepFixed
+  };
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.PipePanicEngine = api;
+})(typeof globalThis !== 'undefined' ? globalThis : window);
+</script>
+<script>
+'use strict';
+
+(function (root) {
+  let ctx = null;
+  let muted = false;
+
+  function ensureContext() {
+    if (muted) return null;
+    if (!ctx && typeof AudioContext !== 'undefined') {
+      try { ctx = new AudioContext(); } catch { return null; }
+    }
+    if (ctx && ctx.state === 'suspended') {
+      ctx.resume().catch(() => {});
+    }
+    return ctx;
+  }
+
+  function tone(freq, dur, type = 'triangle', gainVal = 0.08, endFreq = null) {
+    const ac = ensureContext();
+    if (!ac) return;
+    const now = ac.currentTime;
+    const osc = ac.createOscillator();
+    const gain = ac.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    if (endFreq !== null) osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), now + dur);
+    gain.gain.setValueAtTime(gainVal, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+    osc.connect(gain);
+    gain.connect(ac.destination);
+    osc.start(now);
+    osc.stop(now + dur + 0.01);
+  }
+
+  const api = {
+    setMuted(val) { muted = Boolean(val); },
+    place() { tone(320, 0.05, 'triangle', 0.08, 420); },
+    flow() { tone(440, 0.05, 'sine', 0.055, 520); },
+    cross() { tone(660, 0.11, 'square', 0.08, 990); },
+    stageClear() {
+      tone(523, 0.09, 'square', 0.07);
+      setTimeout(() => tone(659, 0.09, 'square', 0.07), 85);
+      setTimeout(() => tone(1046, 0.16, 'square', 0.08), 170);
+    },
+    spill() { tone(180, 0.25, 'sawtooth', 0.09, 75); },
+    countdown(beat) { tone(beat === 1 ? 880 : 520, 0.07, 'square', 0.06); },
+    release() {
+      if (!ctx) return;
       try {
-        await navigator.share(url ? { title, text: title, url } : { title, text: title });
-        return;
-      } catch (err) {
-        if (err && err.name === 'AbortError') return;
+        if (typeof ctx.close === 'function') ctx.close().catch(() => {});
+        else if (typeof ctx.suspend === 'function') ctx.suspend().catch(() => {});
+      } catch {}
+      ctx = null;
+    }
+  };
+
+  if (typeof root.addEventListener === 'function') {
+    root.addEventListener('pagehide', () => api.release());
+  }
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.PipePanicAudio = api;
+})(typeof globalThis !== 'undefined' ? globalThis : window);
+</script>
+<script>
+'use strict';
+
+(() => {
+  const Engine = globalThis.PipePanicEngine;
+  const AudioFx = globalThis.PipePanicAudio;
+  const el = id => document.getElementById(id);
+
+  const STORAGE = {
+    lang: 'pipe-panic.language',
+    theme: 'pipe-panic.theme',
+    muted: 'pipe-panic.muted',
+    bestEndless: 'pipe-panic.best.endless',
+    bestDailyPrefix: 'pipe-panic.best.daily.',
+    recent: 'pipe-panic.recent'
+  };
+
+  const language = el('language');
+  const dialog = document.querySelector('dialog');
+  const toast = el('toast');
+  let toastTimer = 0;
+
+  function showToast(message, durationMs = 1800) {
+    if (!toast) return;
+    clearTimeout(toastTimer);
+    toast.textContent = String(message ?? '');
+    if (typeof toast.showPopover === 'function') {
+      try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+      try { toast.showPopover(); } catch {}
+    }
+    toast.classList.add('show');
+    toastTimer = setTimeout(() => {
+      toast.classList.remove('show');
+      if (typeof toast.hidePopover === 'function') {
+        try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+      }
+    }, durationMs);
+  }
+
+  let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
+  try { choice ||= matchLanguage(localStorage.getItem(STORAGE.lang)); } catch {}
+  el('version').textContent = RELEASE;
+  language.add(new Option('', 'auto'));
+  for (const [code, text] of Object.entries(messages)) {
+    language.add(new Option(text.name, code));
+  }
+
+  function currentT() {
+    const code = choice || detectLanguage(navigator.languages, navigator.language);
+    return { code, t: messages[code] || messages.en };
+  }
+  function readStore(key, fallback = '') {
+    try { const v = localStorage.getItem(key); return v === null ? fallback : v; } catch { return fallback; }
+  }
+  function writeStore(key, val) { try { localStorage.setItem(key, String(val)); } catch {} }
+
+  let theme = readStore(STORAGE.theme, 'geo') === 'lcd' ? 'lcd' : 'geo';
+  let muted = readStore(STORAGE.muted, '0') === '1';
+  AudioFx.setMuted(muted);
+
+  function getBest(mode, seed) {
+    const key = mode === 'daily' ? STORAGE.bestDailyPrefix + seed : STORAGE.bestEndless;
+    return parseInt(readStore(key, '0'), 10) || 0;
+  }
+  function saveBest(mode, seed, score) {
+    if (score > getBest(mode, seed)) {
+      const key = mode === 'daily' ? STORAGE.bestDailyPrefix + seed : STORAGE.bestEndless;
+      writeStore(key, score);
+      return true;
+    }
+    return false;
+  }
+  function getRecentRuns() {
+    try { const arr = JSON.parse(readStore(STORAGE.recent, '[]')); return Array.isArray(arr) ? arr.slice(0, 5) : []; } catch { return []; }
+  }
+  function logRun(entry) {
+    const list = getRecentRuns();
+    list.unshift(entry);
+    try { localStorage.setItem(STORAGE.recent, JSON.stringify(list.slice(0, 5))); } catch {}
+  }
+
+  const urlParams = new URLSearchParams(location.search);
+  const rawMode = urlParams.get('mode');
+  const paramMode = rawMode === 'daily' ? 'daily' : (rawMode === 'endless' ? 'endless' : '');
+  const paramSeed = urlParams.get('seed') || '';
+  const paramTarget = Math.max(0, parseInt(urlParams.get('target') || '0', 10) || 0);
+  const initialMode = paramMode || (paramSeed ? 'daily' : 'endless');
+  const urlChallenge = { mode: initialMode, seed: paramSeed, target: paramTarget };
+
+  let state = Engine.createInitialState({
+    mode: initialMode,
+    seed: paramSeed || undefined,
+    targetScore: paramTarget
+  });
+  let isNewBest = false;
+
+  globalThis.webAppCanReload = () => state.status === 'idle' || state.status === 'gameover';
+
+  function applyTheme() {
+    document.body.dataset.theme = theme;
+    el('themeToggle').textContent = theme === 'lcd' ? 'LCD' : 'GEO';
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute('content', theme === 'lcd' ? '#d9dfc9' : '#f5f3ec');
+  }
+  function applyMuteUI() {
+    el('muteBtn').setAttribute('aria-pressed', String(muted));
+    el('iconSoundOn').hidden = muted;
+    el('iconSoundOff').hidden = !muted;
+  }
+
+  function renderRecentRuns() {
+    const { t } = currentT();
+    const listEl = el('recentList');
+    const emptyEl = el('recentEmpty');
+    const runs = getRecentRuns();
+    listEl.textContent = '';
+    emptyEl.hidden = runs.length > 0;
+    for (const r of runs) {
+      const li = document.createElement('li');
+      const left = document.createElement('span');
+      left.className = 'recent-tag';
+      left.textContent = r.mode === 'daily' ? t.daily : t.endless;
+      const right = document.createElement('strong');
+      right.className = 'num';
+      right.dir = 'ltr';
+      right.textContent = String(r.score);
+      li.append(left, right);
+      listEl.append(li);
+    }
+  }
+
+  function syncUI() {
+    const { t } = currentT();
+    const best = Math.max(state.score, getBest(state.mode, state.seed));
+    const pipesText = `${state.pipesFilled}/${state.targetPipes}`;
+
+    el('scoreVal').textContent = String(state.score);
+    el('bestVal').textContent = String(best);
+    el('pipesVal').textContent = pipesText;
+    el('timerVal').textContent = state.delayTimer > 0 ? `${state.delayTimer.toFixed(1)}s` : (state.fastFlow ? '×4' : 'ON');
+
+    el('mStageVal').textContent = String(state.stage);
+    el('mPipesVal').textContent = pipesText;
+    el('mScoreVal').textContent = String(state.score);
+
+    el('modeEndless').classList.toggle('active', state.mode === 'endless');
+    el('modeEndless').setAttribute('aria-pressed', String(state.mode === 'endless'));
+    el('modeDaily').classList.toggle('active', state.mode === 'daily');
+    el('modeDaily').setAttribute('aria-pressed', String(state.mode === 'daily'));
+    el('idleModeTag').textContent = state.mode === 'daily' ? `${t.daily} · ${state.seed}` : t.endless;
+    el('seedTag').textContent = state.seed;
+
+    el('fastBtn').classList.toggle('active', state.fastFlow);
+    el('fastBtn').setAttribute('aria-pressed', String(state.fastFlow));
+    el('fastBtn').disabled = state.status !== 'playing';
+
+    const banner = el('challengeBanner');
+    if (state.targetScore > 0) {
+      banner.hidden = false;
+      el('challengeTargetVal').textContent = String(state.targetScore);
+    } else {
+      banner.hidden = true;
+    }
+
+    const pauseDisabled = state.status === 'idle' || state.status === 'gameover' || state.status === 'countdown' || state.status === 'stageclear';
+    el('pauseBtn').disabled = pauseDisabled;
+    el('pauseBtn').textContent = state.status === 'paused' ? t.resume : t.pause;
+    el('mPauseBtn').disabled = pauseDisabled;
+
+    el('stageOverlay').hidden = state.status === 'playing';
+    el('panelIdle').hidden = state.status !== 'idle';
+    el('panelPaused').hidden = state.status !== 'paused';
+    el('panelCountdown').hidden = state.status !== 'countdown';
+    el('panelStageClear').hidden = state.status !== 'stageclear';
+    el('panelGameOver').hidden = state.status !== 'gameover';
+
+    if (state.status === 'countdown') {
+      el('countdownVal').textContent = String(Math.max(1, Math.ceil(state.countdown / 0.45)));
+    }
+    if (state.status === 'stageclear') {
+      el('clearStageTitle').textContent = `${t.stage || 'Stage'} ${state.stage}`;
+      el('clearScoreVal').textContent = String(state.score);
+    }
+    if (state.status === 'gameover') {
+      el('newBestBadge').hidden = !isNewBest;
+      el('finalScoreVal').textContent = String(state.score);
+      const out = el('targetOutcome');
+      if (state.targetScore > 0) {
+        out.hidden = false;
+        out.textContent = state.score >= state.targetScore ? (t.targetBeaten || 'Target beaten!') : (t.targetMissed || 'Below target — try again');
+      } else {
+        out.hidden = true;
       }
     }
+  }
+
+  function translate() {
+    const { code, t } = currentT();
+    document.documentElement.lang = code;
+    document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
+    document.title = t.appTitle || 'Pipe Panic';
+    language.options[0].textContent = t.auto;
+    language.value = choice || 'auto';
+    for (const id of ['language', 'help', 'close']) {
+      if (el(id) && t[id]) el(id).setAttribute('aria-label', t[id]);
+    }
+    for (const node of document.querySelectorAll('[data-text]')) {
+      const key = node.dataset.text;
+      if (t[key] !== undefined) node.textContent = t[key];
+    }
+    const moreApps = el('moreApps');
+    if (moreApps) moreApps.setAttribute('aria-label', t.moreAppsAria);
+    const fb = el('feedback');
+    if (fb) {
+      const ver = typeof RELEASE === 'string' ? RELEASE : '';
+      const params = new URLSearchParams({ app: 'pipe-panic', v: ver, lang: code });
+      fb.setAttribute('href', 'https://peterkuo.github.io/webApps/feedback/?' + params.toString());
+    }
+    renderRecentRuns();
+    syncUI();
+  }
+
+  language.onchange = () => {
+    choice = matchLanguage(language.value);
+    try {
+      if (choice) localStorage.setItem(STORAGE.lang, choice);
+      else localStorage.removeItem(STORAGE.lang);
+    } catch {}
+    if (location.protocol !== 'file:') {
+      const url = new URL(location.href);
+      url.searchParams.delete('lang');
+      history.replaceState(null, '', url);
+    }
+    translate();
+  };
+  window.addEventListener('languagechange', () => { if (!choice) translate(); });
+
+  function handleStart(modeOverride = null) {
+    const mode = modeOverride || state.mode;
+    const useChallenge = mode === urlChallenge.mode && (urlChallenge.seed || urlChallenge.target > 0);
+    const seed = useChallenge && urlChallenge.seed
+      ? urlChallenge.seed
+      : (mode === 'daily' ? Engine.todaySeed() : undefined);
+    const targetScore = useChallenge ? urlChallenge.target : 0;
+    isNewBest = false;
+    state = Engine.startRun(state, { mode, seed, targetScore });
+    syncUI();
+  }
+
+  function handleModeSwitch(newMode) {
+    const useChallenge = newMode === urlChallenge.mode && (urlChallenge.seed || urlChallenge.target > 0);
+    const seed = useChallenge && urlChallenge.seed
+      ? urlChallenge.seed
+      : (newMode === 'daily' ? Engine.todaySeed() : undefined);
+    const targetScore = useChallenge ? urlChallenge.target : 0;
+    isNewBest = false;
+    state = Engine.createInitialState({ mode: newMode, seed, targetScore });
+    syncUI();
+  }
+
+  function handlePauseToggle() {
+    if (state.status === 'playing') { Engine.pauseGame(state); syncUI(); }
+    else if (state.status === 'paused') { Engine.resumeGame(state, true); AudioFx.countdown(3); syncUI(); }
+  }
+
+  function onGameOver() {
+    isNewBest = saveBest(state.mode, state.seed, state.score);
+    logRun({ mode: state.mode, score: state.score, seed: state.seed });
+    renderRecentRuns();
+    syncUI();
+  }
+
+  async function handleShare() {
+    const { t } = currentT();
+    const displayScore = state.score > 0 ? state.score : getBest(state.mode, state.seed);
+    let url = '';
+    if (/^https?:$/.test(location.protocol)) {
+      const u = new URL(location.origin + location.pathname);
+      u.searchParams.set('mode', state.mode);
+      u.searchParams.set('seed', state.seed);
+      if (displayScore > 0) u.searchParams.set('target', String(displayScore));
+      url = u.toString();
+    }
+    const title = t.appTitle || 'Pipe Panic';
+    const text = `${title} (${state.mode === 'daily' ? t.daily : t.endless}) — ${displayScore}`;
+    const summary = url ? `${text}\n${url}` : text;
+    if (typeof navigator.share === 'function') {
+      try { await navigator.share(url ? { title, text, url } : { title, text }); return; } catch (err) { if (err?.name === 'AbortError') return; }
+    }
     if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-      try {
-        await navigator.clipboard.writeText(summary);
-        showToast(t.shareCopied);
-        return;
-      } catch {}
+      try { await navigator.clipboard.writeText(summary); showToast(t.shareCopied); return; } catch {}
     }
     try {
       const area = document.createElement('textarea');
@@ -914,20 +2445,227 @@ if (shareBtn) {
       const ok = document.execCommand('copy');
       area.remove();
       showToast(ok ? t.shareCopied : t.shareFailed);
-    } catch {
-      showToast(t.shareFailed);
-    }
-  };
-}
-translate();
+    } catch { showToast(t.shareFailed); }
+  }
 
-// Replace this demo with the actual tool.
-let count = 0;
-globalThis.webAppCanReload = () => count === 0;
-const show = n => { count = n; el('value').textContent = String(n); };
-el('add').onclick = () => show(count + 1);
-el('subtract').onclick = () => show(count - 1);
-el('reset').onclick = () => show(0);
+  const canvas = el('board');
+  const ctx = canvas.getContext('2d');
+  const qCanvas = el('queueCanvas');
+  const qCtx = qCanvas.getContext('2d');
+
+  canvas.addEventListener('click', e => {
+    if (state.status !== 'playing') return;
+    const rect = canvas.getBoundingClientRect();
+    const c = Math.floor(((e.clientX - rect.left) / rect.width) * Engine.COLS);
+    const r = Math.floor(((e.clientY - rect.top) / rect.height) * Engine.ROWS);
+    if (Engine.placePipe(state, r, c)) {
+      AudioFx.place();
+      syncUI();
+    }
+  });
+
+  el('help').onclick = () => { if (state.status === 'playing') { Engine.pauseGame(state); syncUI(); } dialog.showModal(); };
+  el('themeToggle').onclick = () => { theme = theme === 'geo' ? 'lcd' : 'geo'; writeStore(STORAGE.theme, theme); applyTheme(); };
+  el('muteBtn').onclick = () => { muted = !muted; AudioFx.setMuted(muted); writeStore(STORAGE.muted, muted ? '1' : '0'); applyMuteUI(); };
+  el('startBtn').onclick = () => handleStart();
+  el('retryBtn').onclick = () => handleStart();
+  el('nextStageBtn').onclick = () => { if (Engine.nextStage(state)) syncUI(); };
+  el('resumeBtn').onclick = () => handlePauseToggle();
+  el('overlayRestartBtn').onclick = () => handleStart();
+  el('pauseBtn').onclick = () => handlePauseToggle();
+  el('mPauseBtn').onclick = () => handlePauseToggle();
+  el('restartBtn').onclick = () => handleStart();
+  el('fastBtn').onclick = () => { if (Engine.toggleFastFlow(state)) syncUI(); };
+  el('modeEndless').onclick = () => handleModeSwitch('endless');
+  el('modeDaily').onclick = () => handleModeSwitch('daily');
+  el('share').onclick = () => handleShare();
+  el('overlayShareBtn').onclick = () => handleShare();
+
+  window.addEventListener('keydown', e => {
+    if (dialog.open) return;
+    if (e.target && ['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
+    if (e.key === 'f' || e.key === 'F') { if (Engine.toggleFastFlow(state)) syncUI(); }
+    else if (e.key === ' ' || e.key === 'Enter') {
+      if (state.status === 'idle' || state.status === 'gameover') { e.preventDefault(); handleStart(); }
+      else if (state.status === 'stageclear') { e.preventDefault(); if (Engine.nextStage(state)) syncUI(); }
+    } else if (e.key === 'p' || e.key === 'P' || e.key === 'Escape') {
+      if (state.status === 'playing' || state.status === 'paused') { e.preventDefault(); handlePauseToggle(); }
+    } else if (e.key === 'm' || e.key === 'M') { el('muteBtn').click(); }
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && state.status === 'playing') { Engine.pauseGame(state); syncUI(); }
+  });
+  window.addEventListener('blur', () => {
+    if (state.status === 'playing') { Engine.pauseGame(state); syncUI(); }
+  });
+
+  function getPalette() {
+    if (theme === 'lcd') {
+      return { bg: '#b4c096', cell: '#a6b388', pipe: '#43503d', pipeInner: '#b4c096', flow: '#1e271b', start: '#1e271b', hi: '#1e271b' };
+    }
+    return { bg: '#1c2023', cell: '#242a2e', pipe: '#7e8983', pipeInner: '#1c2023', flow: '#49a078', start: '#d99b26', hi: '#f5f3ec' };
+  }
+
+  function drawPipeShape(g, x, y, sz, type, color, thickness) {
+    const cx = x + sz / 2;
+    const cy = y + sz / 2;
+    g.strokeStyle = color;
+    g.lineWidth = thickness;
+    g.lineCap = 'butt';
+    const seg = (x1, y1, x2, y2) => { g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); };
+    if (type === 'H') seg(x, cy, x + sz, cy);
+    else if (type === 'V') seg(cx, y, cx, y + sz);
+    else if (type === 'X') { seg(x, cy, x + sz, cy); seg(cx, y, cx, y + sz); }
+    else if (type === 'NE') { seg(cx, y, cx, cy); seg(cx, cy, x + sz, cy); }
+    else if (type === 'NW') { seg(cx, y, cx, cy); seg(cx, cy, x, cy); }
+    else if (type === 'SE') { seg(cx, y + sz, cx, cy); seg(cx, cy, x + sz, cy); }
+    else if (type === 'SW') { seg(cx, y + sz, cx, cy); seg(cx, cy, x, cy); }
+    // Smooth corner joint
+    if (type && type !== 'H' && type !== 'V') {
+      g.fillStyle = color;
+      g.fillRect(cx - thickness / 2, cy - thickness / 2, thickness, thickness);
+    }
+  }
+
+  function dirPoint(x, y, sz, dir) {
+    const cx = x + sz / 2, cy = y + sz / 2;
+    if (dir === 0) return [cx, y];
+    if (dir === 1) return [x + sz, cy];
+    if (dir === 2) return [cx, y + sz];
+    return [x, cy];
+  }
+
+  function drawPartialFlow(g, x, y, sz, enterDir, exitDir, prog, color, thickness) {
+    if (prog <= 0) return;
+    const cx = x + sz / 2, cy = y + sz / 2;
+    const [sx, sy] = dirPoint(x, y, sz, enterDir);
+    const [ex, ey] = dirPoint(x, y, sz, exitDir);
+    g.strokeStyle = color;
+    g.lineWidth = thickness;
+    g.lineCap = 'butt';
+    const p1 = Math.min(1, prog * 2);
+    g.beginPath();
+    g.moveTo(sx, sy);
+    g.lineTo(sx + (cx - sx) * p1, sy + (cy - sy) * p1);
+    g.stroke();
+    if (prog > 0.5) {
+      const p2 = Math.min(1, (prog - 0.5) * 2);
+      g.fillStyle = color;
+      g.fillRect(cx - thickness / 2, cy - thickness / 2, thickness, thickness);
+      g.beginPath();
+      g.moveTo(cx, cy);
+      g.lineTo(cx + (ex - cx) * p2, cy + (ey - cy) * p2);
+      g.stroke();
+    }
+  }
+
+  function render() {
+    const pal = getPalette();
+    const sz = canvas.width / Engine.COLS;
+    ctx.fillStyle = pal.bg;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    for (let r = 0; r < Engine.ROWS; r++) {
+      for (let c = 0; c < Engine.COLS; c++) {
+        const cell = state.grid[r * Engine.COLS + c];
+        const x = c * sz;
+        const y = r * sz;
+        ctx.fillStyle = pal.cell;
+        ctx.fillRect(x + 2, y + 2, sz - 4, sz - 4);
+
+        if (cell.isStart) {
+          ctx.fillStyle = pal.start;
+          ctx.fillRect(x + 8, y + 8, sz - 16, sz - 16);
+          const cx = x + sz / 2, cy = y + sz / 2;
+          const [ex, ey] = dirPoint(x, y, sz, cell.exitDir);
+          ctx.strokeStyle = pal.start;
+          ctx.lineWidth = sz * 0.28;
+          ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(ex, ey); ctx.stroke();
+          if (cell.fill > 0) {
+            const p = Math.min(1, cell.fill);
+            ctx.strokeStyle = pal.flow;
+            ctx.lineWidth = sz * 0.18;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(cx + (ex - cx) * p, cy + (ey - cy) * p);
+            ctx.stroke();
+          }
+        } else if (cell.type) {
+          drawPipeShape(ctx, x, y, sz, cell.type, pal.pipe, sz * 0.34);
+          drawPipeShape(ctx, x, y, sz, cell.type, pal.pipeInner, sz * 0.16);
+          if (cell.type === 'X') {
+            if (cell.fillH > 0) {
+              const hEnter = (state.flowR === r && state.flowC === c && (state.flowEnter === 1 || state.flowEnter === 3)) ? state.flowEnter : 3;
+              const hExit = hEnter === 3 ? 1 : 3;
+              drawPartialFlow(ctx, x, y, sz, hEnter, hExit, cell.fillH, pal.flow, sz * 0.18);
+            }
+            if (cell.fillV > 0) {
+              const vEnter = (state.flowR === r && state.flowC === c && (state.flowEnter === 0 || state.flowEnter === 2)) ? state.flowEnter : 0;
+              const vExit = vEnter === 0 ? 2 : 0;
+              drawPartialFlow(ctx, x, y, sz, vEnter, vExit, cell.fillV, pal.flow, sz * 0.18);
+            }
+          } else if (cell.fill > 0 && cell.enterDir >= 0 && cell.exitDir >= 0) {
+            drawPartialFlow(ctx, x, y, sz, cell.enterDir, cell.exitDir, cell.fill, pal.flow, sz * 0.18);
+          }
+        }
+      }
+    }
+
+    // Queue preview canvas (5 items, leftmost highlighted as active)
+    qCtx.fillStyle = pal.bg;
+    qCtx.fillRect(0, 0, qCanvas.width, qCanvas.height);
+    const qsz = qCanvas.width / 5;
+    for (let i = 0; i < state.queue.length; i++) {
+      const qx = i * qsz;
+      qCtx.fillStyle = pal.cell;
+      qCtx.fillRect(qx + 2, 2, qsz - 4, qCanvas.height - 4);
+      drawPipeShape(qCtx, qx + 2, 2, qsz - 4, state.queue[i], i === 0 ? pal.flow : pal.pipe, 10);
+      if (i === 0) {
+        qCtx.strokeStyle = pal.hi;
+        qCtx.lineWidth = 2;
+        qCtx.strokeRect(qx + 2, 2, qsz - 4, qCanvas.height - 4);
+      }
+    }
+  }
+
+  let lastTime = performance.now();
+  let accumulator = 0;
+  let lastUiSync = 0;
+
+  function frame(now) {
+    const rawDt = Math.min(0.1, Math.max(0, (now - lastTime) / 1000));
+    lastTime = now;
+    accumulator += rawDt;
+
+    let changed = false;
+    while (accumulator >= Engine.FIXED_DT) {
+      const prevStatus = state.status;
+      Engine.stepFixed(state, Engine.FIXED_DT);
+      accumulator -= Engine.FIXED_DT;
+      for (const ev of state.events) {
+        if (ev.type === 'flow') { AudioFx.flow(); changed = true; }
+        else if (ev.type === 'cross') { AudioFx.cross(); changed = true; }
+        else if (ev.type === 'stageclear') { AudioFx.stageClear(); changed = true; }
+        else if (ev.type === 'countdown') AudioFx.countdown(ev.beat);
+        else if (ev.type === 'gameover') { AudioFx.spill(); onGameOver(); changed = true; }
+      }
+      if (state.status !== prevStatus) changed = true;
+    }
+
+    render();
+    if (changed || (state.status === 'playing' && now - lastUiSync >= 90) || state.status === 'countdown') {
+      syncUI();
+      lastUiSync = now;
+    }
+    requestAnimationFrame(frame);
+  }
+
+  applyTheme();
+  applyMuteUI();
+  translate();
+  requestAnimationFrame(frame);
+})();
 </script>
 </body>
 </html>
