@@ -35,7 +35,8 @@ const messages = {
     "checking": "Checking…",
     "latest": "Already up to date.",
     "updated": "Update saved. It will apply next time you open the app.",
-    "updateFailed": "Update failed. Try again when online."
+    "updateFailed": "Update failed. Try again when online.",
+    "shareApp": "Share this app"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -71,7 +72,8 @@ const messages = {
     "checking": "檢查中…",
     "latest": "已是最新版。",
     "updated": "新版已下載，下次開啟時生效。",
-    "updateFailed": "更新失敗，請確認連線後再試。"
+    "updateFailed": "更新失敗，請確認連線後再試。",
+    "shareApp": "分享這個 App"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -107,7 +109,8 @@ const messages = {
     "checking": "检查中…",
     "latest": "已是最新版。",
     "updated": "新版已下载，下次打开时生效。",
-    "updateFailed": "更新失败，请检查网络后重试。"
+    "updateFailed": "更新失败，请检查网络后重试。",
+    "shareApp": "分享这个 App"
   },
   "ja": {
     "name": "日本語",
@@ -143,7 +146,8 @@ const messages = {
     "checking": "確認中…",
     "latest": "最新のバージョンです。",
     "updated": "次回起動時に新しいバージョンが適用されます。",
-    "updateFailed": "更新できませんでした。接続を確認して再試行してください。"
+    "updateFailed": "更新できませんでした。接続を確認して再試行してください。",
+    "shareApp": "このアプリを共有"
   },
   "ko": {
     "name": "한국어",
@@ -179,7 +183,8 @@ const messages = {
     "checking": "확인 중…",
     "latest": "최신 버전입니다.",
     "updated": "새 버전은 다음에 열 때 적용됩니다.",
-    "updateFailed": "업데이트에 실패했습니다. 연결을 확인하고 다시 시도하세요."
+    "updateFailed": "업데이트에 실패했습니다. 연결을 확인하고 다시 시도하세요.",
+    "shareApp": "이 앱 공유하기"
   },
   "es": {
     "name": "Español",
@@ -215,7 +220,8 @@ const messages = {
     "checking": "Buscando…",
     "latest": "Ya tienes la última versión.",
     "updated": "La actualización se aplicará la próxima vez que abras la aplicación.",
-    "updateFailed": "No se pudo actualizar. Comprueba la conexión y vuelve a intentarlo."
+    "updateFailed": "No se pudo actualizar. Comprueba la conexión y vuelve a intentarlo.",
+    "shareApp": "Compartir esta app"
   },
   "pt": {
     "name": "Português",
@@ -251,7 +257,8 @@ const messages = {
     "checking": "Verificando…",
     "latest": "Você já tem a versão mais recente.",
     "updated": "A nova versão será aplicada na próxima vez que abrir o app.",
-    "updateFailed": "Falha ao atualizar. Confira a conexão e tente novamente."
+    "updateFailed": "Falha ao atualizar. Confira a conexão e tente novamente.",
+    "shareApp": "Compartilhar este app"
   },
   "fr": {
     "name": "Français",
@@ -287,7 +294,8 @@ const messages = {
     "checking": "Vérification…",
     "latest": "La version est à jour.",
     "updated": "La mise à jour s’appliquera à la prochaine ouverture.",
-    "updateFailed": "Échec de la mise à jour. Vérifiez la connexion et réessayez."
+    "updateFailed": "Échec de la mise à jour. Vérifiez la connexion et réessayez.",
+    "shareApp": "Partager cette app"
   },
   "de": {
     "name": "Deutsch",
@@ -323,7 +331,8 @@ const messages = {
     "checking": "Suche läuft…",
     "latest": "Die Version ist aktuell.",
     "updated": "Das Update wird beim nächsten Öffnen wirksam.",
-    "updateFailed": "Update fehlgeschlagen. Prüfe die Verbindung und versuche es erneut."
+    "updateFailed": "Update fehlgeschlagen. Prüfe die Verbindung und versuche es erneut.",
+    "shareApp": "Diese App teilen"
   },
   "it": {
     "name": "Italiano",
@@ -359,7 +368,8 @@ const messages = {
     "checking": "Verifica in corso…",
     "latest": "Hai già la versione più recente.",
     "updated": "L’aggiornamento sarà applicato alla prossima apertura.",
-    "updateFailed": "Aggiornamento non riuscito. Verifica la connessione e riprova."
+    "updateFailed": "Aggiornamento non riuscito. Verifica la connessione e riprova.",
+    "shareApp": "Condividi questa app"
   },
   "ru": {
     "name": "Русский",
@@ -395,7 +405,8 @@ const messages = {
     "checking": "Проверка…",
     "latest": "У вас последняя версия.",
     "updated": "Новая версия будет доступна при следующем запуске.",
-    "updateFailed": "Не удалось обновить. Проверьте подключение и повторите попытку."
+    "updateFailed": "Не удалось обновить. Проверьте подключение и повторите попытку.",
+    "shareApp": "Поделиться приложением"
   },
   "tr": {
     "name": "Türkçe",
@@ -431,7 +442,8 @@ const messages = {
     "checking": "Kontrol ediliyor…",
     "latest": "Sürüm güncel.",
     "updated": "Güncelleme bir sonraki açılışta uygulanacak.",
-    "updateFailed": "Güncelleme başarısız. Bağlantıyı kontrol edip tekrar deneyin."
+    "updateFailed": "Güncelleme başarısız. Bağlantıyı kontrol edip tekrar deneyin.",
+    "shareApp": "Bu uygulamayı paylaş"
   },
   "ar": {
     "name": "العربية",
@@ -467,7 +479,8 @@ const messages = {
     "checking": "جارٍ التحقّق…",
     "latest": "لديك أحدث إصدار.",
     "updated": "سيُطبَّق التحديث عند فتح التطبيق في المرة القادمة.",
-    "updateFailed": "تعذّر التحديث. تحقّق من الاتصال وحاول مجددًا."
+    "updateFailed": "تعذّر التحديث. تحقّق من الاتصال وحاول مجددًا.",
+    "shareApp": "شارك هذا التطبيق"
   },
   "hi": {
     "name": "हिन्दी",
@@ -503,7 +516,8 @@ const messages = {
     "checking": "जाँच जारी है…",
     "latest": "आपके पास नवीनतम संस्करण है।",
     "updated": "अगली बार ऐप खोलने पर नया संस्करण लागू होगा।",
-    "updateFailed": "अपडेट नहीं हुआ। कनेक्शन जाँचकर फिर प्रयास करें।"
+    "updateFailed": "अपडेट नहीं हुआ। कनेक्शन जाँचकर फिर प्रयास करें।",
+    "shareApp": "यह ऐप शेयर करें"
   },
   "bn": {
     "name": "বাংলা",
@@ -539,7 +553,8 @@ const messages = {
     "checking": "যাচাই চলছে…",
     "latest": "আপনার কাছে সর্বশেষ সংস্করণ আছে।",
     "updated": "পরের বার অ্যাপ খুললে নতুন সংস্করণ চালু হবে।",
-    "updateFailed": "আপডেট হয়নি। সংযোগ দেখে আবার চেষ্টা করুন।"
+    "updateFailed": "আপডেট হয়নি। সংযোগ দেখে আবার চেষ্টা করুন।",
+    "shareApp": "এই অ্যাপটি শেয়ার করুন"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -575,7 +590,8 @@ const messages = {
     "checking": "Memeriksa…",
     "latest": "Versi sudah terbaru.",
     "updated": "Pembaruan akan diterapkan saat aplikasi dibuka kembali.",
-    "updateFailed": "Pembaruan gagal. Periksa koneksi dan coba lagi."
+    "updateFailed": "Pembaruan gagal. Periksa koneksi dan coba lagi.",
+    "shareApp": "Bagikan aplikasi ini"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -611,7 +627,8 @@ const messages = {
     "checking": "Đang kiểm tra…",
     "latest": "Bạn đang dùng phiên bản mới nhất.",
     "updated": "Bản cập nhật sẽ có hiệu lực khi mở ứng dụng lần tới.",
-    "updateFailed": "Không thể cập nhật. Hãy kiểm tra kết nối và thử lại."
+    "updateFailed": "Không thể cập nhật. Hãy kiểm tra kết nối và thử lại.",
+    "shareApp": "Chia sẻ ứng dụng này"
   },
   "th": {
     "name": "ไทย",
@@ -647,7 +664,8 @@ const messages = {
     "checking": "กำลังตรวจสอบ…",
     "latest": "คุณใช้เวอร์ชันล่าสุดแล้ว",
     "updated": "เวอร์ชันใหม่จะมีผลเมื่อเปิดแอปครั้งถัดไป",
-    "updateFailed": "อัปเดตไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง"
+    "updateFailed": "อัปเดตไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
+    "shareApp": "แชร์แอปนี้"
   }
 };
 
@@ -686,7 +704,8 @@ const gameMessages = {
     "howToTitle": "How to play",
     "rulePlace": "Tap any unfilled cell to place the leftmost pipe from the queue. Reach the target pipe count before the liquid spills.",
     "ruleCross": "Cross (+) pipes can be traversed twice for a 250-point loop bonus; replacing an unused pipe costs 20 points.",
-    "ruleFast": "Activate Fast ×4 once your route is ready to rush the flow and double every pipe’s score."
+    "ruleFast": "Activate Fast ×4 once your route is ready to rush the flow and double every pipe’s score.",
+    "shareApp": "Share this app"
   },
   "zh-TW": {
     "appTitle": "管線危機",
@@ -722,7 +741,8 @@ const gameMessages = {
     "howToTitle": "玩法說明",
     "rulePlace": "點擊任意未流過的格子放置佇列最左側管件，在液體溢出前達成目標管數即可過關。",
     "ruleCross": "十字雙通管可穿過兩次觸發 250 分迴路加分；覆蓋尚未流過的舊管扣 20 分。",
-    "ruleFast": "管路接好後可開啟「加速 ×4」快速沖流，期間每段管線分數雙倍計算。"
+    "ruleFast": "管路接好後可開啟「加速 ×4」快速沖流，期間每段管線分數雙倍計算。",
+    "shareApp": "分享這個 App"
   },
   "zh-CN": {
     "appTitle": "管线危机",
@@ -758,7 +778,8 @@ const gameMessages = {
     "howToTitle": "玩法说明",
     "rulePlace": "点击任意未流过的格子放置队列最左侧管件，在液体溢出前达到目标管数即可过关。",
     "ruleCross": "十字双通管可穿过两次触发 250 分回路加分；覆盖未流过的旧管扣 20 分。",
-    "ruleFast": "管路接好后可开启“加速 ×4”快速冲流，期间每段管线分数翻倍。"
+    "ruleFast": "管路接好后可开启“加速 ×4”快速冲流，期间每段管线分数翻倍。",
+    "shareApp": "分享这个 App"
   },
   "ja": {
     "appTitle": "パイプパニック",
@@ -794,7 +815,8 @@ const gameMessages = {
     "howToTitle": "遊び方",
     "rulePlace": "未通水のマスをクリックして左端のパイプを配置。漏れる前に目標本数へ到達しよう。",
     "ruleCross": "十字パイプは2回通過で250点ループボーナス。未使用パイプの上書きは−20点。",
-    "ruleFast": "ルート完成後は早送り×4で一気に流し、通過スコアを2倍にできます。"
+    "ruleFast": "ルート完成後は早送り×4で一気に流し、通過スコアを2倍にできます。",
+    "shareApp": "このアプリを共有"
   },
   "ko": {
     "appTitle": "파이프 패닉",
@@ -830,7 +852,8 @@ const gameMessages = {
     "howToTitle": "플레이 방법",
     "rulePlace": "빈 칸을 눌러 대기열 맨 앞 파이프를 배치하고, 액체가 넘치기 전에 목표 개수에 도달하세요.",
     "ruleCross": "십자(+) 파이프를 두 번 통과하면 250점 보너스! 미사용 파이프 교체는 −20점.",
-    "ruleFast": "경로가 완성되면 가속 ×4를 켜서 점수를 2배로 빠르게 획득하세요."
+    "ruleFast": "경로가 완성되면 가속 ×4를 켜서 점수를 2배로 빠르게 획득하세요.",
+    "shareApp": "이 앱 공유하기"
   },
   "es": {
     "appTitle": "Pipe Panic",
@@ -866,7 +889,8 @@ const gameMessages = {
     "howToTitle": "Cómo jugar",
     "rulePlace": "Toca cualquier celda libre para colocar el tubo izquierdo de la cola y alcanzar la meta.",
     "ruleCross": "Los cruces (+) dan 250 puntos al pasar dos veces; reemplazar un tubo cuesta 20.",
-    "ruleFast": "Activa Rápido ×4 cuando tu ruta esté lista para duplicar los puntos."
+    "ruleFast": "Activa Rápido ×4 cuando tu ruta esté lista para duplicar los puntos.",
+    "shareApp": "Compartir esta app"
   },
   "pt": {
     "appTitle": "Pipe Panic",
@@ -902,7 +926,8 @@ const gameMessages = {
     "howToTitle": "Como jogar",
     "rulePlace": "Toque em qualquer célula livre para colocar o próximo cano da fila antes do líquido vazar.",
     "ruleCross": "Canos cruzados (+) rendem 250 pontos na segunda passagem; substituir custa 20.",
-    "ruleFast": "Ative Rápido ×4 para acelerar o fluxo e dobrar os pontos."
+    "ruleFast": "Ative Rápido ×4 para acelerar o fluxo e dobrar os pontos.",
+    "shareApp": "Compartilhar este app"
   },
   "fr": {
     "appTitle": "Pipe Panic",
@@ -938,7 +963,8 @@ const gameMessages = {
     "howToTitle": "Règles du jeu",
     "rulePlace": "Posez le premier tuyau de la file sur une case libre pour atteindre l’objectif avant la fuite.",
     "ruleCross": "Les croix (+) rapportent 250 pts au 2e passage ; remplacer un tuyau coûte 20 pts.",
-    "ruleFast": "Activez Rapide ×4 pour accélérer le flux et doubler les points."
+    "ruleFast": "Activez Rapide ×4 pour accélérer le flux et doubler les points.",
+    "shareApp": "Partager cette app"
   },
   "de": {
     "appTitle": "Pipe Panic",
@@ -974,7 +1000,8 @@ const gameMessages = {
     "howToTitle": "Spielanleitung",
     "rulePlace": "Lege das vorderste Rohr auf freie Felder und erreiche die Zielanzahl vor dem Leck.",
     "ruleCross": "Kreuzrohre (+) bringen beim 2. Durchfluss 250 Punkte; Ersetzen kostet 20.",
-    "ruleFast": "Schalte Turbo ×4 ein, um den Fluss zu beschleunigen und doppelt zu punkten."
+    "ruleFast": "Schalte Turbo ×4 ein, um den Fluss zu beschleunigen und doppelt zu punkten.",
+    "shareApp": "Diese App teilen"
   },
   "it": {
     "appTitle": "Pipe Panic",
@@ -1010,7 +1037,8 @@ const gameMessages = {
     "howToTitle": "Come giocare",
     "rulePlace": "Posiziona il tubo a sinistra della coda sulle celle libere per raggiungere l’obiettivo.",
     "ruleCross": "I tubi a croce (+) valgono 250 punti al secondo passaggio; sostituire costa 20.",
-    "ruleFast": "Attiva Veloce ×4 per accelerare il flusso e raddoppiare i punti."
+    "ruleFast": "Attiva Veloce ×4 per accelerare il flusso e raddoppiare i punti.",
+    "shareApp": "Condividi questa app"
   },
   "ru": {
     "appTitle": "Pipe Panic",
@@ -1046,7 +1074,8 @@ const gameMessages = {
     "howToTitle": "Как играть",
     "rulePlace": "Размещайте левую трубу из очереди на свободные клетки и достигните цели до протечки.",
     "ruleCross": "Крестовины (+) дают 250 очков за двойной проход; замена трубы стоит 20 очков.",
-    "ruleFast": "Включите Ускор. ×4 для быстрой прокачки и удвоения очков."
+    "ruleFast": "Включите Ускор. ×4 для быстрой прокачки и удвоения очков.",
+    "shareApp": "Поделиться приложением"
   },
   "tr": {
     "appTitle": "Pipe Panic",
@@ -1082,7 +1111,8 @@ const gameMessages = {
     "howToTitle": "Nasıl oynanır",
     "rulePlace": "Sıradaki en sol boruyu boş hücrelere koy ve sıvı taşmadan hedef boru sayısına ulaş.",
     "ruleCross": "Artı (+) borular ikinci geçişte 250 puan verir; boru değiştirmek 20 puan düşer.",
-    "ruleFast": "Hattın hazır olunca Hızlı ×4 açarak akışı hızlandır ve puanı ikiye katla."
+    "ruleFast": "Hattın hazır olunca Hızlı ×4 açarak akışı hızlandır ve puanı ikiye katla.",
+    "shareApp": "Bu uygulamayı paylaş"
   },
   "ar": {
     "appTitle": "Pipe Panic",
@@ -1118,7 +1148,8 @@ const gameMessages = {
     "howToTitle": "طريقة اللعب",
     "rulePlace": "انقر على أي خلية فارغة لوضع أول أنبوب في الصف وبلوغ العدد المطلوب قبل التسرب.",
     "ruleCross": "أنابيب التقاطع (+) تمنح 250 نقطة عند العبور مرتين؛ استبدال أنبوب يكلف 20 نقطة.",
-    "ruleFast": "فعّل سريع ×4 لتسريع التدفق ومضاعفة نقاط كل أنبوب."
+    "ruleFast": "فعّل سريع ×4 لتسريع التدفق ومضاعفة نقاط كل أنبوب.",
+    "shareApp": "شارك هذا التطبيق"
   },
   "hi": {
     "appTitle": "Pipe Panic",
@@ -1154,7 +1185,8 @@ const gameMessages = {
     "howToTitle": "कैसे खेलें",
     "rulePlace": "कतार से बायाँ पाइप रखने के लिए खाली सेल पर टैप करें और रिसाव से पहले लक्ष्य पूरा करें।",
     "ruleCross": "क्रॉस (+) पाइप से दो बार गुजरने पर 250 बोनस; पाइप बदलने पर 20 अंक कटते हैं।",
-    "ruleFast": "रास्ता तैयार होने पर तेज़ ×4 चालू कर दोहरा स्कोर कमाएँ।"
+    "ruleFast": "रास्ता तैयार होने पर तेज़ ×4 चालू कर दोहरा स्कोर कमाएँ।",
+    "shareApp": "यह ऐप शेयर करें"
   },
   "bn": {
     "appTitle": "Pipe Panic",
@@ -1190,7 +1222,8 @@ const gameMessages = {
     "howToTitle": "খেলার নিয়ম",
     "rulePlace": "সারির বামের পাইপ বসাতে খালি ঘরে ট্যাপ করুন এবং উপচে পড়ার আগে লক্ষ্য পূরণ করুন।",
     "ruleCross": "ক্রস (+) পাইপ দুবার পার হলে ২৫০ বোনাস; পাইপ বদলালে ২০ পয়েন্ট কাটা যায়।",
-    "ruleFast": "পথ তৈরি হলে দ্রুত ×4 চালু করে দ্বিগুণ স্কোর নিন।"
+    "ruleFast": "পথ তৈরি হলে দ্রুত ×4 চালু করে দ্বিগুণ স্কোর নিন।",
+    "shareApp": "এই অ্যাপটি শেয়ার করুন"
   },
   "id": {
     "appTitle": "Pipe Panic",
@@ -1226,7 +1259,8 @@ const gameMessages = {
     "howToTitle": "Cara bermain",
     "rulePlace": "Ketuk sel kosong untuk memasang pipa terkiri dari antrean hingga mencapai target.",
     "ruleCross": "Pipa silang (+) memberi bonus 250 saat dilalui dua kali; mengganti pipa −20 poin.",
-    "ruleFast": "Aktifkan Cepat ×4 untuk mempercepat aliran dan menggandakan skor."
+    "ruleFast": "Aktifkan Cepat ×4 untuk mempercepat aliran dan menggandakan skor.",
+    "shareApp": "Bagikan aplikasi ini"
   },
   "vi": {
     "appTitle": "Pipe Panic",
@@ -1262,7 +1296,8 @@ const gameMessages = {
     "howToTitle": "Cách chơi",
     "rulePlace": "Chạm ô trống để đặt ống ngoài cùng bên trái trong hàng đợi trước khi nước tràn.",
     "ruleCross": "Ống chữ thập (+) đi qua 2 lần thưởng 250 điểm; thay ống chưa dùng tốn 20 điểm.",
-    "ruleFast": "Bật Nhanh ×4 khi đã nối xong đường ống để nhân đôi điểm mỗi đoạn."
+    "ruleFast": "Bật Nhanh ×4 khi đã nối xong đường ống để nhân đôi điểm mỗi đoạn.",
+    "shareApp": "Chia sẻ ứng dụng này"
   },
   "th": {
     "appTitle": "Pipe Panic",
@@ -1298,7 +1333,8 @@ const gameMessages = {
     "howToTitle": "วิธีเล่น",
     "rulePlace": "แตะช่องว่างเพื่อวางท่อซ้ายสุดในคิว ให้ครบจำนวนท่อเป้าหมายก่อนน้ำรั่ว",
     "ruleCross": "ท่อกากบาท (+) ไหลผ่านสองครั้งรับโบนัส 250 คะแนน วางทับท่อเดิมหัก 20",
-    "ruleFast": "เปิด เร่ง ×4 เมื่อต่อเส้นทางพร้อมแล้วเพื่อเร่งน้ำและรับคะแนนสองเท่า"
+    "ruleFast": "เปิด เร่ง ×4 เมื่อต่อเส้นทางพร้อมแล้วเพื่อเร่งน้ำและรับคะแนนสองเท่า",
+    "shareApp": "แชร์แอปนี้"
   }
 };
 
